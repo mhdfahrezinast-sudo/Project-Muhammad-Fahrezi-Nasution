@@ -19,5 +19,5 @@ Fitur Reservasi:
 NIM             | Nama                      | Username GitHub  
 ----------------|---------------------------|-----------------
 607062500014    | Yusup Ardiansyah Dwiharjo | YusupArdiansyah 
-                |                           |
+607062530014    | Muhammad Fahrezi Nst      | mhdfahrezinast-sudo
                 |                           |
