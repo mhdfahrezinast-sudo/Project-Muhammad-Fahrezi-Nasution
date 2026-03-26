@@ -20,4 +20,4 @@ NIM             | Nama                      | Username GitHub
 ----------------|---------------------------|-----------------
 607062500014    | Yusup Ardiansyah Dwiharjo | YusupArdiansyah 
 607062530014    | Muhammad Fahrezi Nst      | mhdfahrezinast-sudo
-                |                           |
+607062500032    | Fikrii Abdillah Khoiristi | FikzTI
