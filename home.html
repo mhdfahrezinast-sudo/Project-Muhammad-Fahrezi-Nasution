@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ho-Telu.com Clone - Hotels & Homes</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">Ho-Telu.com</div>
+                <nav class="menu">
+                    <a href="#" class="active">Hotels & Homes</a>
+                    <a href="#">Flights</a>
+                    <a href="#">Trains</a>
+                    <a href="#">Car services</a>
+                    <a href="#">Attractions & Tours</a>
+                    <a href="#"><i class="fas fa-ellipsis"></i></a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <a href="#">List your property</a>
+                <a href="#"><img src="https://flagcdn.com/w20/id.png" width="18"> IDR</a>
+                <a href="#">Customer support</a>
+                <a href="#">Find bookings</a>
+                <button class="btn-auth">Sign in / Register</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hotels & Homes<span class="dot">.</span></h1>
+            
+            <div class="search-container">
+                <div class="search-main">
+                    <div class="search-item input-location">
+                        <i class="fas fa-location-dot"></i>
+                        <input type="text" placeholder="Where to?">
+                    </div>
+                    <div class="search-item input-date">
+                        <i class="fas fa-calendar"></i>
+                        <span>Select date - Select date</span>
+                        <span class="days-tag">0 nights</span>
+                    </div>
+                    <div class="search-item input-guests">
+                        <i class="fas fa-user-group"></i>
+                        <span>1 room, 2 adults, 0 children</span>
+                    </div>
+                    <button class="btn-search"><i class="fas fa-search"></i> Search</button>
+                </div>
+                
+                <div class="search-footer">
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        I'm traveling for work <i class="fas fa-circle-info"></i>
+                    </label>
+                    <div class="star-rating">
+                        <span>Star Rating</span>
+                        <button>≤ 2 <i class="fas fa-star"></i></button>
+                        <button>3 <i class="fas fa-star"></i></button>
+                        <button>4 <i class="fas fa-star"></i></button>
+                        <button>5 <i class="fas fa-star"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="promo-banner">
+            <div class="promo-content">
+                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" alt="Icon" class="promo-img">
+                <div class="promo-text">
+                    <h3>Welcome aboard! Enjoy a 10% discount on stays!</h3>
+                    <p><i class="fas fa-check"></i> Snag a promo code and save up to 10%</p>
+                    <p><i class="fas fa-check"></i> Download the app for another promo code to save 5% (max. Rp 56,250)</p>
+                </div>
+            </div>
+            <button class="btn-claim">Claim discount <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div class="floating-menu">
+        <button><i class="fas fa-heart"></i></button>
+        <button><i class="fas fa-headphones"></i></button>
+        <button><i class="fas fa-mobile-screen-button"></i></button>
+    </div>
+
+    <main class="container content-grid">
+        
+        <section class="section">
+            <h2 class="section-title">What's new</h2>
+            <div class="whats-new-grid">
+                <div class="promo-card blue-gradient">
+                    <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=400&q=80" alt="Thailand">
+                    <div class="promo-info">
+                        <h4>Go Thailand</h4>
+                        <p>Coupon drops every Wed! Up to 300K OFF</p>
+                    </div>
+                </div>
+                <div class="promo-card purple-gradient">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="Travel">
+                    <div class="promo-info">
+                        <h4>Time to Travel!</h4>
+                        <p>Deals that open up a world of travel</p>
+                    </div>
+                </div>
+                <div class="promo-card dark-gradient">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109c0f2?auto=format&fit=crop&w=400&q=80" alt="Bank Promo">
+                    <div class="promo-info">
+                        <h4>More Value with Bank Mega Syariah</h4>
+                        <p>Up to Rp 1.5 Mio OFF with Syariah Card</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Popular properties in Indonesia</h2>
+            <div class="tabs">
+                <span class="tab active">Bali</span>
+                <span class="tab">Central Jakarta</span>
+                <span class="tab">South Jakarta</span>
+            </div>
+            <div class="property-grid">
+                <div class="item-card">
+                    <div class="item-img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=300&q=80"></div>
+                    <div class="item-details">
+                        <h5>Everyday Hotel Kuta Central</h5>
+                        <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="location">Kuta, Bali</p>
+                        <p class="price">From <span>Rp 158,404</span></p>
+                    </div>
+                </div>
+                </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Popular cities in Indonesia</h2>
+            <div class="city-grid">
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=300&q=80">
+                    <div class="city-info"><h4>Bali</h4><p>7,037 hotels</p></div>
+                </div>
+                <div class="city-card">
+                    <img src="https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=300&q=80">
+                    <div class="city-info"><h4>Jakarta</h4><p>645 hotels</p></div>
+                </div>
+                </div>
+        </section>
+    </main>
+
+    <section class="app-section">
+        <div class="container app-container">
+            <div class="app-left">
+                <h2>Get the Trip.com app</h2>
+                <div class="app-features">
+                    <span><i class="fas fa-check"></i> App-only deals</span>
+                    <span><i class="fas fa-check"></i> Easy trip planning</span>
+                </div>
+                <div class="qr-area">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=TripClone" class="qr-code">
+                    <div class="stats">
+                        <div><strong>1.8M+</strong><p>Daily users</p></div>
+                        <div><strong>150K+</strong><p>Daily downloads</p></div>
+                        <div><strong>4.7</strong><p>Rating</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Contact us</h4>
+                <p>Customer support</p>
+                <p>Service Guarantee</p>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <p>About Ho-Telu.com</p>
+                <p>News</p>
+                <p>Careers</p>
+            </div>
+            <div class="footer-col">
+                <h4>Other services</h4>
+                <p>Investor relations</p>
+                <p>Trip.com Rewards</p>
+            </div>
+            <div class="footer-col">
+                <h4>Payment</h4>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-jcb"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 Ho-Telu.com Travel Singapore Pte. Ltd. All rights reserved</p>
+        </div>
+    </footer>
+</body>
+</html>
