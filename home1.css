@@ -1,0 +1,659 @@
+/* ==================== BASE RESET & LAYOUT ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    display: flex; /* Memisahkan area Sidebar kiri dan Konten utama */
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ==================== SIDEBAR KIRI ==================== */
+.sidebar {
+    width: 240px;
+    background-color: white;
+    border-right: 1px solid #e6e8eb;
+    padding-top: 60px; /* Menyelaraskan dengan tinggi navbar */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 9;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 24px;
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.sidebar-item i {
+    font-size: 16px;
+    width: 20px;
+    color: #718096;
+}
+
+.sidebar-item:hover {
+    background-color: #f7fafc;
+    color: #287dfa;
+}
+
+.sidebar-item:hover i {
+    color: #287dfa;
+}
+
+.sidebar-item.active {
+    background-color: #edf2f7;
+    color: #287dfa;
+    font-weight: bold;
+}
+
+.sidebar-item.active i {
+    color: #287dfa;
+}
+
+/* Badge New pada menu */
+.sidebar-item.badge-new {
+    position: relative;
+}
+
+.sidebar-item.badge-new::after {
+    content: 'New';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ff4d4f;
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid #edf2f7;
+    margin: 10px 24px;
+}
+
+/* CONTAINER PEMBUNGKUS KANAN */
+.main-wrapper {
+    flex: 1;
+    margin-left: 240px; /* Lebar sama dengan sidebar agar tidak tumpang tindih */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== NAVBAR ATAS ==================== */
+.navbar {
+    height: 60px;
+    background-color: white;
+    border-bottom: 1px solid #e6e8eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 100px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0px; /* Mulai dari batas akhir sidebar */
+    z-index: 10;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.hamburger {
+    font-size: 18px;
+    color: #4a5568;
+    cursor: pointer;
+    display: none; /* Muncul hanya di mobile */
+}
+
+.logo_tel-u img {
+    height: 40px;
+    width: auto;
+    display: block;
+    margin-left: -80px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #e21409;
+    letter-spacing: -0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    margin: 0;
+    margin-left: -60px;
+}
+
+.logo span {
+    color: #e21409;
+    font-weight: 600;
+}
+
+/* Kotak input pencarian navbar */
+.search-nav {
+    display: flex;
+    align-items: center;
+    background-color: #f0f2f5;
+    border-radius: 4px;
+    width: 320px;
+    height: 34px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    margin-left: 30px;
+}
+
+.search-nav:focus-within {
+    border-color: #287dfa;
+    background-color: white;
+}
+
+.search-nav input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0 12px;
+    width: 100%;
+    font-size: 12px;
+    color: #333;
+}
+
+.search-nav button {
+    background: #287dfa;
+    border: none;
+    color: white;
+    width: 40px;
+    height: 100%;
+    cursor: pointer;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-right a {
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-right a:hover {
+    color: #287dfa;
+}
+
+.lang-curr {
+    display: flex;
+    align-items: center;
+}
+
+.btn-signin {
+    background-color: #287dfa;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-signin:hover {
+    background-color: #1a66d4;
+}
+
+/* ==================== MAIN CONTENT CONTAINER ==================== */
+.container {
+    padding: 90px 30px 40px 30px; /* Padding top longgar karena navbar fixed */
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                url('/gunung-fujifoto-freepikcomtawatchai07.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    min-height: 380px;
+    padding: 40px;
+    position: relative;
+    margin-bottom: 90px; /* Ruang untuk form pencarian yang melayang keluar */
+}
+
+.hero-overlay-text {
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-overlay-text h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero-badges {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-badges span {
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-badges i {
+    color: #26db72;
+}
+
+/* Pembungkus Kotak Pencarian Melayang */
+.search-wrapper {
+    position: absolute;
+    bottom: -60px; /* Memaksa kotak keluar setengah dari hero */
+    left: 40px;
+    right: 40px;
+    z-index: 5;
+}
+
+.search-tabs {
+    display: flex;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 8px 0 8px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    width: max-content;
+    backdrop-filter: blur(4px);
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn.active {
+    background-color: white;
+    color: #111;
+}
+
+/* Box Putih Utama */
+.search-box {
+    background: white;
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 0;
+    border: 1px solid #e6e8eb;
+    height: 76px;
+}
+
+.input-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 16px;
+    height: 100%;
+    border-right: 1px solid #e6e8eb;
+}
+
+.flex-2 { flex: 2; }
+.flex-1-5 { flex: 1.5; }
+
+.input-block label {
+    font-size: 11px;
+    color: #718096;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.input-block input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #111;
+    width: 100%;
+}
+
+.date-text, .guest-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #111;
+    cursor: pointer;
+}
+
+.select-trigger {
+    border-right: none; /* Input terakhir tidak butuh border kanan */
+}
+
+.search-trigger-btn {
+    background-color: #287dfa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    height: 100%;
+    padding: 0 32px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.search-trigger-btn:hover {
+    background-color: #1a66d4;
+}
+
+/* ==================== EXCLUSIVE NEW USER SECTION ==================== */
+.exclusive-section {
+    margin-top: 40px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+.coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Kartu Biru Info Kiri */
+.info-card {
+    background: linear-gradient(135deg, #eef5ff 0%, #dbe9ff 100%);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #d0e3ff;
+}
+
+.info-card h3 {
+    font-size: 16px;
+    color: #111;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.btn-action-claim {
+    background-color: #287dfa;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    width: max-content;
+}
+
+/* Komponen Fisik Tiket/Kupon */
+.coupon-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e6e8eb;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    height: 140px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+/* Potongan Setengah Lingkaran Khas Tiket */
+.coupon-card::before, .coupon-card::after {
+    content: '';
+    position: absolute;
+    right: 50px;
+    width: 12px;
+    height: 12px;
+    background-color: #f5f7fa; /* Harus sama dengan warna latar body */
+    border-radius: 50%;
+    border: 1px solid #e6e8eb;
+    z-index: 2;
+}
+
+.coupon-card::before { top: -7px; }
+.coupon-card::after { bottom: -7px; }
+
+.coupon-details {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.discount-tag {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff5a00;
+}
+
+.coupon-desc {
+    font-size: 12px;
+    color: #4a5568;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.coupon-desc i {
+    color: #a0aec0;
+    font-size: 11px;
+}
+
+.btn-coupon-claim {
+    background-color: #287dfa;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    width: max-content;
+}
+
+.btn-coupon-claim.active {
+    background-color: #287dfa;
+}
+
+/* Sisi Kanan Tempat Logo Ikon */
+.coupon-icon-side {
+    width: 56px;
+    background-color: #fcfdfe;
+    border-left: 1px dashed #e6e8eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coupon-icon-side i {
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.text-hotel { color: #ff4d4f; }
+.text-tour { color: #ff9c6e; }
+.text-car { color: #52c41a; }
+
+/* ================= IKLAN =======================*/
+
+.promo-banner-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    width: 80%;
+    box-sizing: border-box;
+    margin-top: border-box;
+}
+
+.banner-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.banner-lebar {
+  flex: 2;
+  min-width: 250px;
+}
+
+.banner-item img {
+  width: 50%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ==================== FLOATING BAR KANAN ==================== */
+.right-floating-bar {
+    position: fixed;
+    right: 20px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+}
+
+.float-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.float-btn.robot { color: #287dfa; }
+.float-btn.headset { color: #4a5568; }
+
+
+/* ==================== RESPONSIVE MEDIA QUERIES ==================== */
+@media screen and (max-width: 1200px) {
+    .coupon-grid {
+        grid-template-columns: repeat(2, 1fr); /* Kupon berganti jadi 2 kolom di tablet */
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .sidebar { display: none; } /* Sembunyikan sidebar di layar medium */
+    .main-wrapper { margin-left: 0; }
+    .navbar { left: 0; }
+    .hamburger { display: block; }
+}
+
+@media screen and (max-width: 768px) {
+    .container { padding: 80px 15px 40px 15px; }
+    .search-nav { display: none; } /* Hilangkan search bar kecil navbar di HP */
+    
+    .hero-section {
+        min-height: 240px;
+        padding: 20px;
+        margin-bottom: 280px; /* Tambah margin bawah karena form menumpuk ke bawah */
+    }
+    
+    .hero-overlay-text h1 { font-size: 28px; text-align: center; }
+    .hero-badges { justify-content: center; }
+
+    .search-wrapper {
+        left: 10px;
+        right: 10px;
+        bottom: -260px;
+    }
+    .search-tabs {
+        display: none; /* Sembunyikan tabs kategori di HP untuk menghemat ruang */
+    }
+    .search-box {
+        flex-direction: column;
+        height: auto;
+        border-radius: 12px;
+        padding: 15px;
+        gap: 12px;
+    }
+    .input-block {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #edf2f7;
+        padding: 10px 0;
+    }
+    .night-count {
+        margin: -5px 0;
+    }
+    .search-trigger-btn {
+        width: 100%;
+        height: 50px;
+        justify-content: center;
+    }
+
+    .coupon-grid {
+        grid-template-columns: 1fr; /* 1 Kolom penuh di HP */
+    }
+}

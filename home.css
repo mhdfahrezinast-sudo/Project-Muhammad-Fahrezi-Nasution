@@ -80,7 +80,7 @@ body {
 /* HERO */
 .hero {
     background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
-                url();
+                url(/download\ \(5\).jpg);
     background-size: cover;
     background-position: center;
     height: 450px;
@@ -136,7 +136,7 @@ body {
     border: none;
     outline: none;
     width: 100%;
-    font-weight: 600;
+    font-weight: 600; 
 }
 
 .days-tag {
@@ -403,3 +403,43 @@ body {
 }
 
 .floating-menu button:first-child { background: #287dfa; color: white; }
+
+/* Style untuk layar besar (Desktop) */
+.container {
+  width: 80%;
+}
+
+/* RESPONSIVE UNTUK LAYAR HP & TABLET */
+@media screen and (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 32px; /* Mengecilkan ukuran teks judul di HP */
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .search-main {
+    flex-direction: column; /* Mengubah susunan kotak input menjadi vertikal */
+    border: none;
+    gap: 10px; /* Memberi jarak antar kotak input */
+    background: transparent;
+  }
+
+  .search-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Membuat sudut kotak input melengkung di HP */
+    width: 100%;
+  }
+
+  .btn-search {
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%; /* Tombol search menjadi penuh selebar layar */
+  }
+
+  .search-footer {
+    flex-direction: column; /* Menyusun checkbox dan star rating ke bawah */
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
