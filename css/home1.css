@@ -244,7 +244,7 @@ body {
 /* ==================== HERO SECTION ==================== */
 .hero-section {
     background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
-                url('/gunung-fujifoto-freepikcomtawatchai07.png');
+                url('/asset/home1/Bg1Fuji.png');
     background-size: cover;
     background-position: center;
     border-radius: 16px;

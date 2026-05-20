@@ -3,27 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ho-Telu.com Clone - Your Trip Starts Here</title>
+    <title>Ho-Telyu.com Clone - Your Trip Starts Here</title>
     <!-- Menghubungkan ke file CSS terpisah -->
-    <link rel="stylesheet" href="home1.css">
+    <link rel="stylesheet" href="css/home1.css">
 </head>
 <body>
 
     <!-- SIDEBAR KIRI -->
     <aside class="sidebar">
         <div class="sidebar-menu">
-            <a href="#" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Academy Program</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-plane"></i> Admision</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Campus Life</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-car"></i> E-Learning</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-ticket"></i> News & Event</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-suitcase"></i> Research</a>
-            <hr class="sidebar-divider">
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-ship"></i>Alumni</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-user-shield"></i>Library</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-users"></i>Athletics</a>
-            <a href="#" class="sidebar-item badge-new"><i class="fa-solid fa-map-location-dot"></i>Health & Wellness</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-compass"></i> Contact Us</a>
+            <a href="#" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Dashboard</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-plane"></i> Room</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Reservation</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Promo</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-car"></i> History</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-ticket"></i>Contact</a>
+            
         </div>
     </aside>
 
@@ -34,17 +29,15 @@
         <nav class="navbar">
             <div class="nav-left">
                 <i class="fa-solid fa-bars hamburger"></i>
-                <div class="logo_tel-u img"> <img src="/logo_telkom_university-removebg-preview.png" alt="logo_telkom_university"></div>
-                <div class="logo">Ho-Telu<span>.com</span></div>
+                <div class="logo_tel-u img"> <img src="asset/home1/LogoTelkom.png       " alt="logo_telkom_university"></div>
+                <div class="logo">Ho-Telyu<span>.com</span></div>
                 <div class="search-nav">
                     <input type="text" placeholder="Search">
                     <button><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
             </div>
             <div class="nav-right">
-                <a href="#"><i class="fa-solid fa-mobile-screen-button"></i> App</a>
-                <a href="#">Student Portal</a>
-                <a href="#" class="lang-curr"><span class="flag-id">🇮🇩</span> IDR</a>
+                <a href="#">Tentang Kami</a>
                 <a href="#">Customer support</a>
                 <button class="btn-signin">Sign in / register</button>
             </div>
@@ -56,7 +49,7 @@
             <!-- HERO HERO BANNER SECTION -->
             <section class="hero-section">
                 <div class="hero-overlay-text">
-                    <h1>Your Trip Starts Here</h1>
+                    <h1>Ho-Telyu</h1>
                     <div class="hero-badges">
                         <span><i class="fa-solid fa-circle-check"></i> Secure payment</span>
                         <span><i class="fa-solid fa-circle-check"></i> Support in approx. 30s</span>
@@ -65,19 +58,11 @@
 
                 <!-- FORM PENCARIAN MENEMPEL HERO -->
                 <div class="search-wrapper">
-                    <!-- Tab Kategori Atas -->
-                    <div class="search-tabs">
-                        <button class="tab-btn active"><i class="fa-solid fa-hotel"></i>Courses</button>
-                        <button class="tab-btn"><i class="fa-solid fa-plane"></i> Teachers</button>
-                        <button class="tab-btn"><i class="fa-solid fa-train"></i> Campus Location</button>
-                        <button class="tab-btn"><i class="fa-solid fa-car"></i> Events</button>
-                        <button class="tab-btn"><i class="fa-solid fa-ticket"></i> Resources</button>
-                    </div>
                     <!-- Form Input Utama -->
                     <div class="search-box">
                         <div class="input-block flex-2">
-                            <label>Destination</label>
-                            <input type="text" placeholder="University Campus Area" value="">
+                            <label>Room Type</label>
+                            <input type="text" placeholder="Standard/Deluxe/Suite" value="">
                         </div>
                         <div class="input-block">
                             <label>Check-in</label>
@@ -87,10 +72,6 @@
                         <div class="input-block">
                             <label>Check-out</label>
                             <div class="date-text"><input type="date"></div>
-                        </div>
-                        <div class="input-block flex-1-5 select-trigger">
-                            <label>Rooms and guests</label>
-                            <div class="guest-text"><input type="text" placeholder="Peopel"></div>
                         </div>
                         <button class="search-trigger-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
                     </div>
@@ -146,25 +127,7 @@
                 </div>
             </section>
 
-            <br>
-
-             <!-- 3. BANNER PROMO BAWAH -->
-            <section class="promo-banner-section">
-              <div class="banner-container">
-                <a href="#" class="banner-item banner-lebar">
-                  <img src="/iklan.webp" alt="Promo Jalan Jitu">
-                  <img src="/12-Promo-Makanan-dan-Minuman-Periode-Peringati-HUT-RI-17-Agustus-2025.webp" alt="Super Destination Southeast Asia">
-                </a>
-              </div>
-            </section>
-
         </main>
-    </div>
-
-    <!-- FLOATING TOOLBAR KANAN -->
-    <div class="right-floating-bar">
-        <button class="float-btn robot"><i class="fa-solid fa-robot"></i></button>
-        <button class="float-btn headset"><i class="fa-solid fa-headset"></i></button>
     </div>
 
 </body>
