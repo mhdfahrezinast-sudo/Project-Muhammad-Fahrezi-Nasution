@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.title {
+    font-size: 30px;
+    font-weight: 700;
+    color: royalblue;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 5px;
+}
+
+.title::before,
+.title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    border-radius: 50%;
+    background: royalblue;
+}
+
+.title::before {
+    width: 18px;
+    height: 18px;
+}
+
+.title::after {
+    width: 18px;
+    height: 18px;
+    animation: pulse 1.2s infinite;
+}
+
+.message {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.signin {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.signin a {
+    color: royalblue;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signin a:hover {
+    text-decoration: underline;
+}
+
+.form label {
+    position: relative;
+    width: 100%;
+}
+
+.input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.input:focus {
+    border-color: royalblue;
+}
+
+.form label span {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    color: #888;
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.3s;
+    background: white;
+    padding: 0 5px;
+}
+
+.input:focus + span,
+.input:valid + span {
+    top: -8px;
+    font-size: 12px;
+    color: royalblue;
+}
+
+.submit {
+    background: royalblue;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit:hover {
+    background: rgb(50, 80, 180);
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
