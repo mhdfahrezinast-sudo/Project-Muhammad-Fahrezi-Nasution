@@ -13,10 +13,9 @@
     <!-- SIDEBAR KIRI -->
     <aside class="sidebar">
         <div class="sidebar-menu">
-            <a href="homeuser.html" class="sidebar-item "><i class="fa-solid fa-hotel"></i> Dashboard</a>
+            <a href="homeuser.php" class="sidebar-item "><i class="fa-solid fa-hotel"></i> Dashboard</a>
             <a href="Room.php" class="sidebar-item active"><i class="fa-solid fa-plane"></i> Room</a>
             <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Reservation</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Promo</a>
             <a href="#" class="sidebar-item"><i class="fa-solid fa-ticket"></i>Contact</a>
             
         </div>
@@ -31,10 +30,6 @@
                 <i class="fa-solid fa-bars hamburger"></i>
                 <div class="logo_tel-u img"> <img src="asset/home1/LogoTelkom.png       " alt="logo_telkom_university"></div>
                 <div class="logo">Ho-Telyu<span>.com</span></div>
-                <div class="search-nav">
-                    <input type="text" placeholder="Search">
-                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
-                </div>
             </div>
             <div class="nav-right">
                 <a href="#">Tentang Kami</a>

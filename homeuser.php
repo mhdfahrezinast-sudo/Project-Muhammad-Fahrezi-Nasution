@@ -16,8 +16,7 @@
         <div class="sidebar-menu">
             <a href="homeuser.html" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Dashboard</a>
             <a href="Room.php" class="sidebar-item"><i class="fa-solid fa-plane"></i> Room</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-train"></i> Reservation</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-car"></i> History</a>
+            <a href="#" class="sidebar-item"><i class="fa-solid fa-car"></i> Reservation</a>
             <a href="#" class="sidebar-item"><i class="fa-solid fa-ticket"></i>Contact</a>
             
         </div>
@@ -30,12 +29,8 @@
         <nav class="navbar">
             <div class="nav-left">
                 <i class="fa-solid fa-bars hamburger"></i>
-                <div class="logo_tel-u img"> <img src="asset/home1/LogoTelkom.png       " alt="logo_telkom_university"></div>
+                <div class="logo_tel-u img"> <img src="asset/home1/LogoTelkom.png" alt="logo_telkom_university"></div>
                 <div class="logo">Ho-Telyu<span>.com</span></div>
-                <div class="search-nav">
-                    <input type="text" placeholder="Search">
-                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
-                </div>
             </div>
             <div class="nav-right">
                 <a href="#">Tentang Kami</a>
@@ -54,27 +49,6 @@
                     <div class="hero-badges">
                         <span><i class="fa-solid fa-circle-check"></i> Secure payment</span>
                         <span><i class="fa-solid fa-circle-check"></i> Support in approx. 30s</span>
-                    </div>
-                </div>
-
-                <!-- FORM PENCARIAN MENEMPEL HERO -->
-                <div class="search-wrapper">
-                    <!-- Form Input Utama -->
-                    <div class="search-box">
-                        <div class="input-block flex-2">
-                            <label>Room Type</label>
-                            <input type="text" placeholder="Standard/Deluxe/Suite" value="">
-                        </div>
-                        <div class="input-block">
-                            <label>Check-in</label>
-                            <div class="date-text"><input type="date"></div>
-                
-                        </div>
-                        <div class="input-block">
-                            <label>Check-out</label>
-                            <div class="date-text"><input type="date"></div>
-                        </div>
-                        <button class="search-trigger-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
                     </div>
                 </div>
             </section>
