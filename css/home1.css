@@ -454,81 +454,89 @@ body{
     }
 }
 
-@media screen and (max-width:992px){
-
-    .sidebar{
-        display:none;
+@media screen and (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%); 
+        z-index: 999;
+        padding-top: 10px;
     }
 
-    .main-wrapper{
-        margin-left:0;
+    .sidebar.active {
+        transform: translateX(0);
     }
 
-    .navbar{
-        left:0;
-        padding:0 20px;
+    .main-wrapper {
+        margin-left: 0;
     }
 
-    .hamburger{
-        display:block;
+    .navbar {
+        left: 0;
+        padding: 0 20px;
     }
 
-    .nav-right a{
-        display:none;
+    .main-wrapper.sidebar-collapsed {
+        margin-left: 0; 
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-right a {
+        display: none;
     }
 }
 
-@media screen and (max-width:768px){
-
-    .container{
-        padding:80px 15px 40px;
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 80px 15px 40px;
     }
 
-    .search-nav{
-        display:none;
+    .search-nav {
+        display: none;
     }
 
-    .hero-section{
-        min-height:240px;
-        padding:20px;
-        margin-bottom:280px;
+    .hero-section {
+        min-height: 240px;
+        padding: 20px;
+        margin-bottom: 280px;
     }
 
-    .hero-overlay-text h1{
-        font-size:28px;
-        text-align:center;
+    .hero-overlay-text h1 {
+        font-size: 28px;
+        text-align: center;
     }
 
-    .hero-badges{
-        justify-content:center;
+    .hero-badges {
+        justify-content: center;
     }
 
-    .search-wrapper{
-        left:10px;
-        right:10px;
-        bottom:-260px;
+    .search-wrapper {
+        left: 10px;
+        right: 10px;
+        bottom: -260px;
     }
 
-    .search-box{
-        flex-direction:column;
-        height:auto;
-        gap:12px;
+    .search-box {
+        flex-direction: column;
+        height: auto;
+        gap: 12px;
     }
 
-    .input-block{
-        width:100%;
-        border-right:none;
-        border-bottom:1px solid #edf2f7;
-        padding:10px 0;
+    .input-block {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #edf2f7;
+        padding: 10px 0;
     }
 
-    .search-trigger-btn{
-        width:100%;
-        height:50px;
-        justify-content:center;
+    .search-trigger-btn {
+        width: 100%;
+        height: 50px;
+        justify-content: center;
     }
 
-    .coupon-grid{
-        grid-template-columns:1fr;
+    .coupon-grid {
+        grid-template-columns: 1fr;
     }
 }
