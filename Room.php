@@ -1,12 +1,31 @@
 <?php
 // 1. Aktifkan session untuk membaca status login di navbar
 session_start();
+include "koneksi.php";
 
 $sudah_login = false;
+$nama_user = "";
 if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     $sudah_login = true;
-    $nama_user = $_SESSION['nama_tamu'];
+    $nama_user = $_SESSION['nama_tamu'] ?? ''; // Menghindari error jika session kosong
 }
+
+// Ambil kamar Single
+$querySingle = mysqli_query($conn, "
+    SELECT *
+    FROM kamar k
+    JOIN tipe_kamar t ON k.id_tipe = t.id_tipe
+    WHERE t.nama_tipe = 'Single'
+");
+
+// Ambil kamar Double
+$queryDouble = mysqli_query($conn, "
+    SELECT *
+    FROM kamar k
+    JOIN tipe_kamar t ON k.id_tipe = t.id_tipe
+    WHERE t.nama_tipe = 'Double'
+");
+
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -41,7 +60,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <a href="#">Customer support</a>
                 
                 <?php if ($sudah_login): ?>
-                    <span class="user-greeting">Halo, <strong><?= $nama_user; ?></strong></span>
+                    <span class="user-greeting">Halo, <strong><?= htmlspecialchars($nama_user); ?></strong></span>
                     <a href="logout.php" class="btn-logout" style="margin-left: 15px; color: red; text-decoration: none;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
                 <?php else: ?>
                     <a href="login.php" class="btn-signin" style="text-decoration: none; text-align: center;">Sign in / register</a>
@@ -61,62 +80,62 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 </div>
             </section>
 
-            <section class="room-section">
-
-                <div class="room-category">
-                    <div class="section-header">
-                        <h2>Single Room</h2>
-                    </div>
-                    
-                    <div class="room-container">
-                        <?php
-                        $singleRooms = glob("asset/kamar/single/*.jpg");
-                        $singleRooms = array_slice($singleRooms, 0, 3);
-
-                        foreach($singleRooms as $index => $room){
-                        ?>
-                            <div class="room-card">
-                                <img src="<?= $room ?>" alt="Single Room">
-                                <h3>Single Room <?= $index + 1 ?></h3>
-                                
-                                <?php if ($sudah_login): ?>
-                                    <a href="booking.php?tipe=single" class="btn-signin" style="display: block; text-align: center; margin-top: 10px; text-decoration: none;">Pesan Kamar</a>
-                                <?php else: ?>
-                                    <a href="login.php" class="btn-signin" style="display: block; text-align: center; margin-top: 10px; text-decoration: none; background-color: #555;">Login untuk Pesan</a>
-                                <?php endif; ?>
-                            </div>
-                        <?php } ?>
-                    </div>
+            <div class="room-category">
+                <div class="section-header">
+                    <h2>Single Room</h2>
                 </div>
 
-                <div class="room-category">
-                    <div class="section-header">
-                        <h2>Double Room</h2>
+                <div class="room-container">    
+                    <?php while($room = mysqli_fetch_assoc($querySingle)) : ?>
+                        <div class="room-card">
+                            <img src="asset/kamar/single/<?= $room['gambar']; ?>" alt="<?= $room['nama_tipe']; ?>">
+                            
+                            <h3>Room <?= $room['nomor_kamar']; ?></h3>
+                            <p>Rp <?= number_format($room['harga_per_malam'],0,',','.'); ?> / malam</p>
+                            <p>Kapasitas: <?= $room['kapasitas']; ?> Orang</p>
 
-                    </div>
-
-                    <div class="room-container">
-                        <?php
-                        $doubleRooms = glob("asset/kamar/double/*.jpg");
-                        $doubleRooms = array_slice($doubleRooms, 0, 3);
-
-                        foreach($doubleRooms as $index => $room){
-                        ?>
-                            <div class="room-card">
-                                <img src="<?= $room ?>" alt="Double Room">
-                                <h3>Double Room <?= $index + 1 ?></h3>
-                                
+                            <?php if($room['status'] == 1): ?>
                                 <?php if ($sudah_login): ?>
-                                    <a href="booking.php?tipe=double" class="btn-signin" style="display: block; text-align: center; margin-top: 10px; text-decoration: none;">Pesan Kamar</a>
+                                    <a href="booking.php?id_kamar=<?= $room['id_kamar']; ?>" class="btn-card btn-available">Pesan Kamar</a>
                                 <?php else: ?>
-                                    <a href="login.php" class="btn-signin" style="display: block; text-align: center; margin-top: 10px; text-decoration: none; background-color: #555;">Login untuk Pesan</a>
+                                    <a href="login.php" class="btn-card btn-available">Login untuk Pesan</a>
                                 <?php endif; ?>
-                            </div>
-                        <?php } ?>
-                    </div>
+                            <?php else: ?>
+                                <button class="btn-card btn-unavailable" disabled>Tidak Tersedia</button>
+                            <?php endif; ?>
+                        </div>
+                    <?php endwhile; ?>
+                </div>
+            </div>
+
+            <div class="room-category">
+                <div class="section-header">
+                    <h2>Double Room</h2>
                 </div>
 
-            </section>
+                <div class="room-container">
+                    <?php while($room = mysqli_fetch_assoc($queryDouble)) : ?>
+                        <div class="room-card">
+                            <img src="asset/kamar/double/<?= $room['gambar']; ?>" alt="<?= $room['nama_tipe']; ?>">
+                            
+                            <h3>Room <?= $room['nomor_kamar']; ?></h3>
+                            <p>Rp <?= number_format($room['harga_per_malam'],0,',','.'); ?> / malam</p>
+                            <p>Kapasitas: <?= $room['kapasitas']; ?> Orang</p>
+
+                            <?php if($room['status'] == 1): ?>
+                                <?php if ($sudah_login): ?>
+                                    <a href="booking.php?id_kamar=<?= $room['id_kamar']; ?>" class="btn-card btn-available">Pesan Kamar</a>
+                                <?php else: ?>
+                                    <a href="login.php" class="btn-card btn-available">Login untuk Pesan</a>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <button class="btn-card btn-unavailable" disabled>Tidak Tersedia</button>
+                            <?php endif; ?>
+                        </div>
+                    <?php endwhile; ?>
+                </div>
+            </div>
+
         </main>
     </div>
 

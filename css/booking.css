@@ -1,0 +1,286 @@
+/* Variables untuk Tema Telkom University */
+:root {
+    --telu-red: #B11116;
+    --telu-red-hover: #8C0D11;
+    --dark-gray: #333333;
+    --medium-gray: #666666;
+    --light-bg: #F4F5F7;
+    --white: #FFFFFF;
+    --border-color: #E2E8F0;
+    --success-green: #10B981;
+    --danger-red: #EF4444;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+/* Header Navbar */
+header {
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--telu-red);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--dark-gray);
+}
+
+.user-info {
+    font-weight: 500;
+    color: var(--success-green);
+}
+
+/* Layout Container */
+.booking-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Cards */
+.card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    color: var(--dark-gray);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Form Styles */
+.form-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--telu-red);
+    box-shadow: 0 0 0 3px rgba(177, 17, 22, 0.1);
+}
+
+/* Summary Card */
+.summary-card {
+    position: sticky;
+    top: 5.5rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.room-img-container {
+    width: 100%;
+    height: 250px;
+    background-color: #ddd;
+    position: relative;
+}
+
+.room-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.status-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: var(--shadow-sm);
+}
+
+.status-available { background-color: var(--success-green); }
+.status-unavailable { background-color: var(--danger-red); }
+
+.summary-content { padding: 1.5rem; }
+
+.room-title {
+    font-size: 1.5rem;
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.room-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    margin-bottom: 1rem;
+}
+
+.price-tag {
+    font-size: 1.25rem;
+    color: var(--telu-red);
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.price-tag span {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    font-weight: normal;
+}
+
+/* Calculation Details */
+.calc-details {
+    background-color: var(--light-bg);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.calc-row.total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--telu-red);
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Buttons & Utilities */
+.btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+}
+
+.btn-primary {
+    background-color: var(--telu-red);
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.btn-primary:hover:not(:disabled) { background-color: var(--telu-red-hover); }
+.btn-primary:disabled { background-color: #cccccc; cursor: not-allowed; }
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--dark-gray);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-bg);
+    border-color: var(--medium-gray);
+}
+
+.bg-danger { background-color: var(--danger-red) !important; }
+.mt-2 { margin-top: 2rem; }
+
+
+/* ... [Semua CSS sebelumnya dari pesan sebelumnya tetap sama, tambahkan ini di bagian bawah] ... */
+
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    background-color: var(--white);
+    color: var(--dark-gray);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    appearance: none; /* Membuat tampilan select lebih bersih */
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--telu-red);
+    box-shadow: 0 0 0 3px rgba(177, 17, 22, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .booking-container { grid-template-columns: 1fr; }
+    .summary-card { position: static; order: -1; }
+    .form-row { grid-template-columns: 1fr; }
+}

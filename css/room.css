@@ -384,96 +384,127 @@ body{
     color:#333;
 }
 
+/* ==================== ISI DALAM ROOM CARD (REVISI) ==================== */
+
+/* Teks Harga dan Kapasitas */
+.room-card p {
+    padding: 0 16px;
+    color: #4a5568;
+    font-size: 14px;
+    margin-bottom: 6px;
+    text-align: center; /* Membuat teks sejajar di tengah jika diinginkan */
+}
+
+/* Teks Harga dibuat lebih menonjol */
+.room-card p:nth-of-type(1) {
+    font-weight: bold;
+    color: #e21409; 
+    font-size: 16px;
+    margin-top: -5px; 
+}
+
+/* ==================== TOMBOL ROOM CARD (REVISI) ==================== */
+
+.btn-card {
+    display: block;
+    width: calc(100% - 32px); 
+    margin: 16px auto; 
+    text-align: center;
+    text-decoration: none;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-available {
+    background: #287dfa;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-available:hover {
+    background: #1a66d4;
+}
+
+.btn-card.btn-unavailable { 
+    background: #e2e8f0;
+    color: #a0aec0;
+    cursor: not-allowed;
+}
 
 /* ==================== RESPONSIVE ==================== */
 
 @media screen and (max-width:992px){
-
     .sidebar{
         display:none;
     }
-
     .main-wrapper{
         margin-left:0;
     }
-
     .navbar{
         left:0;
         padding:0 20px;
     }
-
     .hamburger{
         display:block;
     }
-
     .nav-right a{
         display:none;
     }
-
     .room-container{
         grid-template-columns:repeat(2,1fr);
     }
-
 }
 
 @media screen and (max-width:768px){
-
     .container{
         padding:80px 15px 40px;
     }
-
     .search-nav{
         display:none;
     }
-
     .hero-section{
         min-height:240px;
         padding:20px;
         margin-bottom:280px;
     }
-
     .hero-overlay-text h1{
         font-size:28px;
         text-align:center;
     }
-
     .hero-badges{
         justify-content:center;
     }
-
     .search-wrapper{
         left:10px;
         right:10px;
         bottom:-260px;
     }
-
     .search-box{
         flex-direction:column;
         height:auto;
         gap:12px;
     }
-
     .input-block{
         width:100%;
         border-right:none;
         border-bottom:1px solid #edf2f7;
         padding:10px 0;
     }
-
     .search-trigger-btn{
         width:100%;
         height:50px;
         justify-content:center;
     }
-
     .section-header{
         flex-direction:column;
         align-items:flex-start;
         gap:10px;
     }   
-    
     .room-container{
         grid-template-columns:1fr;
     }
-
 }
