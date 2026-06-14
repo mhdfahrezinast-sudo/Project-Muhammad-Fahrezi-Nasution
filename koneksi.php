@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
 $user = "root";
-$pass = "";
+$pass = "WkFxLWtsDbaBC7Gt";
 $db = "ho-telyu";
 
 $conn = mysqli_connect($host, $user, $pass, $db);
