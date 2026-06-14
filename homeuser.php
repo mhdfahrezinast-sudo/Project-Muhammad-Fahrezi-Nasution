@@ -40,30 +40,61 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <a href="#">Customer support</a>
                 
                 <?php if ($sudah_login): ?>
-                    <span class="user-greeting">Halo, <strong><?= $nama_user; ?></strong></span>
+                    <span class="user-greeting">Halo, <strong><?= htmlspecialchars($nama_user); ?></strong></span>
                     <a href="logout.php" class="btn-logout" style="margin-left: 15px; color: red;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
                 <?php else: ?>
                     <a href="login.php" class="btn-signin" style="text-decoration: none; text-align: center; display: inline-block; line-height: normal;">Sign in / register</a>
                 <?php endif; ?>
-                
             </div>
         </nav>
 
         <main class="container">
+            <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: #fff; border-radius: 12px; border: 1px solid #e6e8eb;">
+                <button id="btn-cek-harga" class="btn-signin" style="background-color: #287dfa; cursor: pointer; color: white; border: none; padding: 10px 20px; border-radius: 5px;">
+                    <i class="fa-solid fa-tags"></i> Lihat Pricelist Kamar (Via API)
+                </button>
+                <div id="hasil-api-harga" style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;"></div>
+            </div>
             
             <section class="hero-section">
                 <div class="hero-overlay-text">
                     <h1>Ho-Telyu</h1>
-
                     <div class="hero-badges">
                         <span><i class="fa-solid fa-circle-check"></i> Secure payment</span>
                         <span><i class="fa-solid fa-circle-check"></i> Support in approx. 30s</span>
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
 
+    <script>
+        document.getElementById('btn-cek-harga').addEventListener('click', function() {
+            const tempatHasil = document.getElementById('hasil-api-harga');
+            tempatHasil.innerHTML = "<i>Sedang memuat data dari API...</i>";
+
+            fetch('api/api_harga.php')
+                .then(response => response.json())
+                .then(res => {
+                    if(res.status === 'success') {
+                        tempatHasil.innerHTML = ""; 
+                        res.data.forEach(kamar => {
+                            let harga = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(kamar.harga_per_malam);
+                            tempatHasil.innerHTML += `
+                                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #ddd; width: 200px;">
+                                    <h4 style="color: #287dfa;">Tipe ${kamar.nama_tipe}</h4>
+                                    <p style="font-weight: bold; margin: 10px 0;">${harga}</p>
+                                    <small style="color: #666;">Fasilitas: ${kamar.fasilitas}</small>
+                                </div>
+                            `;
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error API:', error);
+                    tempatHasil.innerHTML = "<i>Gagal memuat API</i>";
+                });
+        });
+    </script>
 </body>
 </html>

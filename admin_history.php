@@ -46,8 +46,8 @@ $query_history = mysqli_query($conn, $sql);
 
     <aside class="sidebar">
         <div class="sidebar-menu">
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-chart-line"></i> Dashboard Admin</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-bed"></i> Kelola Kamar</a>
+            <a href="dashboard_admin.php" class="sidebar-item"><i class="fa-solid fa-chart-line"></i> Dashboard Admin</a>
+            <a href="admin_kamar.php" class="sidebar-item"><i class="fa-solid fa-bed"></i> Kelola Kamar</a>
             <a href="admin_reservasi.php" class="sidebar-item"><i class="fa-solid fa-bell-concierge"></i> Data Reservasi</a>
             <a href="admin_history.php" class="sidebar-item active"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi</a>
         </div>
