@@ -1,46 +1,162 @@
 /* ==========================================================================
-   1. RESET & VARIABEL WARNA (Skema Warna Trip.com)
+   1. RESET & VARIABEL WARNA (Disamakan dengan Tema)
    ========================================================================== */
 :root {
-    --trip-blue: #2F74FF;
-    --trip-orange: #FF9900;
-    --trip-orange-hover: #E68A00;
-    --bg-light: #F5F7FA;
+    --trip-blue: #287dfa;
+    --trip-blue-hover: #1a66d4;
+    --bg-light: #f5f7fa;
     --text-dark: #1E293B;
     --text-muted: #64748B;
     --card-bg: #FFFFFF;
 }
 
-/* ==================== RESET ==================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
     background-color: var(--bg-light);
     color: var(--text-dark);
     line-height: 1.6;
-    padding: 40px 20px;
-    position: relative;
+    min-height: 100vh;
+    display: flex;
     overflow-x: hidden;
-    margin-top: auto;
-    padding-top: 80px;
 }
 
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+    width: 240px;
+    background: white;
+    border-right: 1px solid #e6e8eb;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding-top: 60px;
+    z-index: 9;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 24px;
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.sidebar-item i {
+    width: 20px;
+    font-size: 16px;
+    color: #718096;
+}
+
+.sidebar-item:hover, .sidebar-item.active {
+    background: #f7fafc;
+    color: var(--trip-blue);
+    font-weight: bold;
+}
+
+.sidebar-item:hover i, .sidebar-item.active i {
+    color: var(--trip-blue);
+}
+
+/* ==================== MAIN WRAPPER ==================== */
+.main-wrapper {
+    flex: 1;
+    margin-left: 240px;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 240px;
+    right: 0;
+    height: 60px;
+    background: white;
+    border-bottom: 1px solid #e6e8eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 10;
+    transition: left 0.3s ease;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* HAMBURGER SELALU DITAMPILKAN AGAR BISA TOGGLE DI DESKTOP */
+.hamburger {
+    display: block;
+    font-size: 18px;
+    cursor: pointer;
+    color: #4a5568;
+    margin-right: 10px;
+}
+
+.logo_tel-u img { height: 40px; width: auto; display: block; }
+.logo { font-size: 24px; font-weight: 800; color: #e21409; white-space: nowrap; }
+.logo span { color: #e21409; }
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-right a:hover { color: var(--trip-blue); }
+
+.btn-signin {
+    border: none;
+    background: var(--trip-blue);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-signin:hover { background: var(--trip-blue-hover); }
+
+/* ==================== CONTAINER & BACKGROUND PATTERN ==================== */
 .container {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
+    padding: 100px 30px 40px;
     position: relative;
     z-index: 2;
 }
 
-
-/* ==========================================================================
-   2. TAMBAHAN DEKORASI LATAR BELAKANG (POLA GRAFIS)
-   ========================================================================== */
 .bg-pattern-top {
     position: absolute;
     top: -50px;
@@ -63,124 +179,18 @@ body {
     pointer-events: none;
 }
 
-/* ==================== NAVBAR ==================== */
-.navbar{
-    position:fixed;
-    top:0;
-    left:0px;
-    right:0;
-    height:60px;
-    background:white;
-    border-bottom:1px solid #e6e8eb;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 40px;
-    z-index:10;
+/* ==================== LOGIKA TOGGLE SIDEBAR (DESKTOP) ==================== */
+body.sidebar-toggled .sidebar {
+    transform: translateX(-240px);
+}
+body.sidebar-toggled .main-wrapper {
+    margin-left: 0;
+}
+body.sidebar-toggled .navbar {
+    left: 0;
 }
 
-.nav-left{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex:1;
-}
-
-.hamburger{
-    display:none;
-    font-size:18px;
-    cursor:pointer;
-    color:#4a5568;
-}
-
-.logo_tel-u img{
-    height:40px;
-    width:auto;
-    display:block;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:800;
-    color:#e21409;
-    white-space:nowrap;
-}
-
-.logo span{
-    color:#e21409;
-}
-
-.search-nav{
-    display:flex;
-    align-items:center;
-    width:320px;
-    height:34px;
-    background:#f0f2f5;
-    border-radius:4px;
-    overflow:hidden;
-    margin-left:20px;
-}
-
-.search-nav input{
-    width:100%;
-    border:none;
-    outline:none;
-    background:transparent;
-    padding:0 12px;
-    font-size:12px;
-}
-
-.search-nav button{
-    width:40px;
-    height:100%;
-    border:none;
-    background:#287dfa;
-    color:white;
-    cursor:pointer;
-}
-
-.nav-right{
-    display:flex;
-    align-items:center;
-    gap:20px;
-}
-
-.nav-right a{
-    text-decoration:none;
-    color:#4a5568;
-    font-size:13px;
-    font-weight:500;
-}
-
-.nav-right a:hover{
-    color:#287dfa;
-}
-
-.btn-signin{
-    border:none;
-    background:#287dfa;
-    color:white;
-    padding:8px 16px;
-    border-radius:4px;
-    font-size:13px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.btn-signin:hover{
-    background:#1a66d4;
-}
-
-/* Responsive Navbar */
-@media (max-width: 768px) {
-    .nav-links, .btn-text {
-        display: none; /* Menyembunyikan menu desktop di mobile */
-    }
-}
-
-/* ==========================================================================
-   3. HEADER SECTION
-   ========================================================================== */
+/* ==================== KONTEN CONTACT ==================== */
 header {
     text-align: center;
     margin-bottom: 50px;
@@ -193,9 +203,7 @@ header h1 {
     margin-bottom: 10px;
 }
 
-header h1 span {
-    color: var(--trip-blue);
-}
+header h1 span { color: var(--trip-blue); }
 
 header p {
     color: var(--text-muted);
@@ -204,163 +212,32 @@ header p {
     margin: 0 auto;
 }
 
-
-
-/* ==========================================================================
-   4. MAIN LAYOUT (Grid Responsif)
-   ========================================================================== */
 .main-content {
     display: grid;
     grid-template-columns: 1fr;
     gap: 40px;
 }
 
-@media (min-width: 992px) {
-    .main-content {
-        grid-template-columns: 350px 1fr;
-    }
-}
-
-/* ==========================================================================
-   5. FORM KONTAK & INFO TAMBAHAN (SIDEBAR KIRI)
-   ========================================================================== */
-.contact-sidebar {
-    background-color: var(--card-bg);
-    padding: 30px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    height: fit-content;
-}
-
-.contact-sidebar h2 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-    color: var(--text-dark);
-    position: relative;
-    padding-bottom: 8px;
-}
-
-.contact-sidebar h2::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 50px;
-    height: 3px;
-    background-color: var(--trip-blue);
-    border-radius: 2px;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: var(--text-dark);
-}
-
-.form-group input, 
-.form-group textarea {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-}
-
-.form-group input:focus, 
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--trip-blue);
-    box-shadow: 0 0 0 3px rgba(47, 116, 255, 0.15);
-}
-
-.btn-submit {
-    width: 100%;
-    background-color: var(--trip-blue);
-    color: white;
-    border: none;
-    padding: 14px;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.btn-submit:hover {
-    background-color: var(--trip-blue-hover);
-}
-
-/* GAYA INFORMASI TAMBAHAN DI BAWAH FORM */
-.additional-info {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px dashed #E2E8F0;
-}
-
-.info-item {
-    margin-bottom: 12px;
-}
-
-.info-item:last-child {
-    margin-bottom: 0;
-}
-
-.info-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.info-value {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-/* ==========================================================================
-   6. GRID PROFIL TIM (SISI KANAN)
-   ========================================================================== */
+/* GRID PROFIL TIM */
 .team-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
 }
 
-@media (min-width: 600px) {
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
+@media (min-width: 600px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
 
-@media (min-width: 1200px) {
-    .team-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* ==========================================================================
-   7. KARTU ANGGOTA (TEAM CARD)
-   ========================================================================== */
 .team-card {
     background-color: var(--card-bg);
     border-radius: 16px;
-    padding: 24px;
+    padding: 24px 24px 35px;
     text-align: center;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     border: 1px solid #F1F5F9;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
-    
 }
 
 .team-card:hover {
@@ -401,64 +278,64 @@ header p {
     color: var(--trip-blue);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
     margin-bottom: 12px;
 }
 
 .team-desc {
     font-size: 0.9rem;
     color: var(--text-muted);
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     min-height: 54px;
 }
 
-/* ==========================================================================
-   8. SOSIAL MEDIA (ELEMEN GAMBAR BULAT & ANIMASI)
-   ========================================================================== */
+/* ==================== LAYOUT SOSIAL MEDIA BARU (VERTIKAL/LIST) ==================== */
 .social-links {
     display: flex;
-    justify-content: center;
-    gap: 16px; 
-    margin-top: 10px;
+    flex-direction: column;
+    align-items: flex-start; /* Menyusun konten rata kiri */
+    gap: 12px; 
+    margin: 10px auto 0;
+    width: fit-content; /* Membuat blok list berada di tengah card */
 }
 
-.social-links a {
-    display: inline-block;
-    width: 34px;  
-    height: 34px; 
-    transition: transform 0.2s ease, filter 0.2s ease;
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-item:hover {
+    transform: translateX(5px); /* Animasi geser dikit saat di-hover */
+    color: var(--trip-blue);
 }
 
 .social-icon-img {
-    width: 100%;
-    height: 100%;
+    width: 32px;  
+    height: 32px; 
     border-radius: 50%;
     object-fit: cover;  
-}
-
-.social-links a:hover {
-    transform: scale(1.18); 
-}
-
-.social-links a:active {
-    transform: scale(0.95);  
-    filter: brightness(0.85); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* --- FAQ SECTION --- */
 .faq-section {
     max-width: 800px;
-    margin: 80px auto;
+    margin: 60px auto 40px;
+    padding: 0 20px;
 }
 
-.faq-section h2 {
-    text-align: center;
-    margin-bottom: 30px;
-}
+.faq-section h2 { text-align: center; margin-bottom: 30px; }
 
 .faq-item {
     background-color: var(--white);
-    border: 1px solid #eae8e7;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
     margin-bottom: 15px;
     overflow: hidden;
@@ -472,90 +349,81 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    list-style: none; /* Menghilangkan panah default */
+    list-style: none;
 }
 
-/* Sembunyikan panah default di browser Webkit (Chrome/Safari) */
-.faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq-item summary:hover {
-    background-color: #f6f3f2;
-}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { background-color: #f8fafc; }
 
 .faq-content {
     padding: 0 20px 20px 20px;
     font-size: 14px;
-    color: var(--text-gray);
-    border-top: 1px solid #eae8e7;
+    color: var(--text-muted);
+    border-top: 1px solid #e2e8f0;
     padding-top: 15px;
 }
 
-/* Animasi rotasi icon saat accordion dibuka */
 .faq-item[open] summary .material-symbols-outlined {
     transform: rotate(180deg);
     transition: transform 0.3s ease;
 }
 
-/* ==========================================================================
-   8. FOOTER STYLING
-   ========================================================================== */
+/* ==================== FOOTER ==================== */
 .footer {
-    background-color: #eae8e7; /* surface-container-highest */
-    border-top: 1px solid var(--outline-variant);
-    padding: 60px 20px;
-    width: 100%;
-    margin-top: 40px;
+    background: white;
+    border-top: 1px solid #e6e8eb;
+    padding: 20px 40px;
+    margin-top: auto;
 }
 
 .footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
 }
 
 .footer-logo {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 800;
+    color: #2d3748;
 }
 
 .copyright {
-    font-size: 14px;
-    color: var(--text-gray);
-    width: 100%;
-    order: 3;
-    margin-top: 10px;
+    font-size: 13px;
+    color: #718096;
 }
 
 .footer-links {
     display: flex;
     gap: 24px;
-    flex-wrap: wrap;
 }
 
 .footer-links a {
     text-decoration: none;
-    color: var(--text-gray);
-    font-size: 14px;
-    transition: var(--transition);
+    color: #4a5568;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
 }
 
-.footer-links a:hover {
-    color: var(--text-dark);
+.footer-links a:hover { color: var(--trip-blue); }
+
+/* ==================== RESPONSIVE KHUSUS (HP) ==================== */
+@media screen and (max-width: 992px) {
+    .sidebar { transform: translateX(-240px); z-index: 999; }
+    .main-wrapper { margin-left: 0; }
+    .navbar { left: 0; padding: 0 20px; }
+    .nav-right a { display: none; }
+
+    body.sidebar-toggled .sidebar { transform: translateX(0); }
 }
 
-.footer-links a:last-child {
-    color: var(--primary-blue);
-    text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-    .footer-content { flex-direction: column; align-items: flex-start; }
+@media screen and (max-width: 768px) {
+    .container { padding: 80px 15px 40px; }
+    .footer-content { flex-direction: column; align-items: flex-start; gap: 12px;}
     .footer-links { flex-direction: column; gap: 12px; }
 }
