@@ -27,7 +27,6 @@ $queryDouble = mysqli_query($conn, "SELECT * FROM kamar k JOIN tipe_kamar t ON k
         <div class="sidebar-menu">
             <a href="homeuser.php" class="sidebar-item"><i class="fa-solid fa-hotel"></i> Dashboard</a>
             <a href="Room.php" class="sidebar-item active"><i class="fa-solid fa-bed"></i> Room</a>
-            <a href="#" class="sidebar-item"><i class="fa-solid fa-calendar-check"></i> Reservation</a>
             <a href="#" class="sidebar-item"><i class="fa-solid fa-envelope"></i> Contact</a>
         </div>
     </aside>
