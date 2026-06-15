@@ -1,8 +1,3 @@
-/* ==========================================
-   FILE: js/app.js
-   Pusat Semua Fungsi AJAX Frontend
-========================================== */
-
 // 1. FUNGSI LOAD FASILITAS (Untuk homeuser.php)
 function loadFasilitas() {
     const containerFasilitas = document.getElementById('container-fasilitas');
@@ -110,7 +105,7 @@ function loadListKamar() {
 
 // 3. FUNGSI CUSTOMER SUPPORT (FAQ & Form Email)
 function initCustomerSupport() {
-    // A. Toggle FAQ
+
     const faqButtons = document.querySelectorAll('.faq-toggle');
     if (faqButtons.length > 0) {
         faqButtons.forEach(button => {

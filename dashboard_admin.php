@@ -2,7 +2,6 @@
 session_start();
 include "koneksi.php";
 
-// Cek Keamanan Session Admin
 if (!isset($_SESSION['admin_login']) || $_SESSION['admin_login'] !== true) {
     header("Location: login_admin.php");
     exit;
@@ -11,7 +10,6 @@ if (!isset($_SESSION['admin_login']) || $_SESSION['admin_login'] !== true) {
 $sudah_login_admin = true; 
 $nama_admin = $_SESSION['nama_admin'] ?? "Administrator"; 
 
-// --- MENGAMBIL DATA STATISTIK UNTUK DASHBOARD ---
 // 1. Total Kamar
 $q_kamar = mysqli_query($conn, "SELECT COUNT(id_kamar) as total FROM kamar");
 $tot_kamar = mysqli_fetch_assoc($q_kamar)['total'];
@@ -33,7 +31,6 @@ $tot_pendapatan = mysqli_fetch_assoc($q_pendapatan)['total'] ?? 0;
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        /* Tambahan CSS Khusus Widget Dashboard */
         .dashboard-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
         .widget-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px; border: 1px solid #e2e8f0; }
         .widget-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; }

@@ -12,10 +12,8 @@ if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
     exit;
 }
 
-// LANGSUNG AMBIL ID PELANGGAN DARI SESSION
 $id_pelanggan = $_SESSION['id_pelanggan'];
 
-// Tangkap input dari form
 $id_kamar          = mysqli_real_escape_string($conn, $_POST['id_kamar']);
 $nama_tamu         = mysqli_real_escape_string($conn, $_POST['namaLengkap']);
 $email_tamu        = mysqli_real_escape_string($conn, $_POST['email']);
@@ -36,7 +34,6 @@ if ($date_out <= $date_in) {
 $interval      = $date_in->diff($date_out);
 $lama_menginap = $interval->days;
 
-// Mulai Transaksi
 mysqli_begin_transaction($conn);
 
 try {
