@@ -1,83 +1,102 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Ambil elemen DOM
-    const checkinInput = document.getElementById('checkin');
-    const checkoutInput = document.getElementById('checkout');
-    const displayDurasi = document.getElementById('displayDurasi');
-    const displayTotal = document.getElementById('displayTotal');
-    const btnKonfirmasi = document.getElementById('btnKonfirmasi');
-    const containerUtama = document.getElementById('bookingData');
-    
-    // Ambil data harga dan status dari atribut HTML (data-*)
-    const hargaPerMalam = parseInt(containerUtama.dataset.harga); 
-    const statusKamar = parseInt(containerUtama.dataset.status);
 
-    // Fungsi Format Rupiah
-    const formatRupiah = (angka) => {
-        return new Intl.NumberFormat('id-ID', { 
-            style: 'currency', 
-            currency: 'IDR', 
-            minimumFractionDigits: 0 
-        }).format(angka);
-    };
+document.addEventListener("DOMContentLoaded", function () {
+    var checkinInput = document.getElementById("checkin");
+    var checkoutInput = document.getElementById("checkout");
+    var displayDurasi = document.getElementById("displayDurasi");
+    var displayTotal = document.getElementById("displayTotal");
+    var btnKonfirmasi = document.getElementById("btnKonfirmasi");
 
-    // Mencegah pemilihan tanggal sebelum hari ini (Set Waktu Lokal WIB)
-    const today = new Date();
-    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-    const todayString = today.toISOString().split('T')[0];
-    checkinInput.setAttribute('min', todayString);
+    var bookingData = document.getElementById("bookingData");
+    if (!bookingData) return;
 
-    // Fungsi Kalkulasi Harga
-    function updateKalkulasi() {
-        if (checkinInput.value && checkoutInput.value) {
-            const checkinDate = new Date(checkinInput.value);
-            const checkoutDate = new Date(checkoutInput.value);
-            
-            // Validasi: Checkout harus minimal 1 hari setelah Checkin
-            if (checkoutDate <= checkinDate) {
-                alert("Tanggal Check-Out harus minimal 1 hari setelah Tanggal Check-In!");
-                checkoutInput.value = "";
-                resetKalkulasi();
-                return;
-            }
+    var hargaPerMalam = parseInt(bookingData.getAttribute("data-harga"));
+    var statusKamar = parseInt(bookingData.getAttribute("data-status"));
 
-            // Menghitung selisih hari
-            const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
-            const diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
-            
-            // Kalkulasi Total
-            const totalHarga = diffDays * hargaPerMalam;
+    var today = new Date().toISOString().split('T')[0];
+    checkinInput.setAttribute('min', today);
 
-            // Update UI
-            displayDurasi.textContent = `${diffDays} Malam`;
-            displayTotal.textContent = formatRupiah(totalHarga);
-            
-            // Jika kamar tersedia, aktifkan tombol
-            if (statusKamar === 1 && btnKonfirmasi) {
-                btnKonfirmasi.disabled = false; 
+    function hitungTotal() {
+        var valIn = checkinInput.value;
+        var valOut = checkoutInput.value;
+
+        if (valIn && valOut) {
+            var dateIn = new Date(valIn);
+            var dateOut = new Date(valOut);
+
+            var selisihWaktu = dateOut.getTime() - dateIn.getTime();
+            var selisihHari = Math.ceil(selisihWaktu / (1000 * 3600 * 24));
+
+            if (selisihHari > 0) {
+                displayDurasi.textContent = selisihHari + " Malam";
+                
+                var total = selisihHari * hargaPerMalam;
+                displayTotal.textContent = "Rp " + total.toLocaleString('id-ID');
+
+                if (statusKamar === 1) {
+                    btnKonfirmasi.disabled = false;
+                }
+            } else {
+                displayDurasi.textContent = "0 Malam";
+                displayTotal.textContent = "Rp 0";
+                btnKonfirmasi.disabled = true;
             }
         } else {
-            resetKalkulasi();
+            displayDurasi.textContent = "0 Malam";
+            displayTotal.textContent = "Rp 0";
+            btnKonfirmasi.disabled = true;
         }
     }
 
-    // Fungsi Reset UI
-    function resetKalkulasi() {
-        displayDurasi.textContent = "0 Malam";
-        displayTotal.textContent = "Rp 0";
-        if(btnKonfirmasi) btnKonfirmasi.disabled = true;
-    }
-
-    // Event Listener: Ketika tanggal check-in dipilih
-    checkinInput.addEventListener('change', () => {
+    checkinInput.addEventListener("change", function() {
         if(checkinInput.value) {
-            const minCheckout = new Date(checkinInput.value);
-            minCheckout.setDate(minCheckout.getDate() + 1);
-            // Set min value untuk kalender checkout
-            checkoutInput.setAttribute('min', minCheckout.toISOString().split('T')[0]);
+            var minOutDate = new Date(checkinInput.value);
+            minOutDate.setDate(minOutDate.getDate() + 1);
+            checkoutInput.setAttribute('min', minOutDate.toISOString().split('T')[0]);
         }
-        updateKalkulasi();
+        hitungTotal();
     });
-
-    // Event Listener: Ketika tanggal check-out dipilih
-    checkoutInput.addEventListener('change', updateKalkulasi);
+    
+    checkoutInput.addEventListener("change", hitungTotal);
 });
+
+
+function prosesBookingAJAX() {
+    var form = document.getElementById("bookingForm");
+    var btnKonfirmasi = document.getElementById("btnKonfirmasi");
+
+    var checkin = document.getElementById("checkin").value;
+    var checkout = document.getElementById("checkout").value;
+    if (!checkin || !checkout) {
+        alert("Mohon lengkapi tanggal Check-In dan Check-Out!");
+        return;
+    }
+
+    btnKonfirmasi.disabled = true;
+    btnKonfirmasi.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
+
+    var formData = new FormData(form);
+    var apiUrl = "api/user_booking.php";
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", apiUrl, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            var respon = xhr.responseText.trim();
+
+            if (respon === "SUKSES") {
+                alert("Pemesanan berhasil! Silakan lakukan pembayaran tunai saat Anda Check-In di hotel.");
+                window.location.href = "homeuser.php"; 
+                
+            } else if (respon === "ERROR_AUTH") {
+                alert("Sesi Anda telah habis. Silakan login kembali.");
+                window.location.href = "login.php"; 
+                
+            } else {
+                alert(respon);
+                btnKonfirmasi.disabled = false;
+                btnKonfirmasi.innerHTML = "Konfirmasi & Lanjutkan";
+            }
+        }
+    };
+    xhr.send(formData);
+}

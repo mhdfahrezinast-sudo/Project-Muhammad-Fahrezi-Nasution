@@ -1,14 +1,14 @@
 <?php
 session_start();
-include "koneksi.php";
+include '../koneksi.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: Room.php");
+    echo "ERROR: Permintaan tidak valid.";
     exit;
 }
 
 if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
-    echo "<script>alert('Sesi Anda telah habis. Silakan login kembali.'); window.location.href='login.php';</script>";
+    echo "ERROR_AUTH"; 
     exit;
 }
 
@@ -22,12 +22,11 @@ $checkin           = mysqli_real_escape_string($conn, $_POST['checkin']);
 $checkout          = mysqli_real_escape_string($conn, $_POST['checkout']);
 $metode_pembayaran = mysqli_real_escape_string($conn, $_POST['metode_pembayaran']);
 
-// Kalkulasi Hari
 $date_in  = new DateTime($checkin);
 $date_out = new DateTime($checkout);
 
 if ($date_out <= $date_in) {
-    echo "<script>alert('Tanggal Check-Out minimal 1 hari setelah Check-In!'); window.history.back();</script>";
+    echo "ERROR: Tanggal Check-Out minimal 1 hari setelah Check-In!";
     exit;
 }
 
@@ -45,31 +44,22 @@ try {
         FOR UPDATE
     "); 
 
-    if (mysqli_num_rows($query_kamar) == 0) {
-        throw new Exception("Kamar tidak ditemukan.");
-    }
-
+    if (mysqli_num_rows($query_kamar) == 0) throw new Exception("Kamar tidak ditemukan.");
+    
     $kamar = mysqli_fetch_assoc($query_kamar);
-
-    if ($kamar['status'] == 0) {
-        throw new Exception("Maaf, kamar ini baru saja dipesan oleh pelanggan lain.");
-    }
+    if ($kamar['status'] == 0) throw new Exception("Maaf, kamar ini baru saja dipesan oleh pelanggan lain.");
 
     $harga_saat_itu    = $kamar['harga_per_malam'];
     $total_bayar       = $lama_menginap * $harga_saat_itu;
     $status_pembayaran = "Belum Dibayar";
 
-    // Insert ke reservasi (tanpa permintaan_khusus, ditambah metode_pembayaran)
     $query_insert_reservasi = "
         INSERT INTO reservasi 
         (id_pelanggan, nama_tamu, email_tamu, telepon_tamu, tanggal_check_in, tanggal_check_out, total_bayar, status_pembayaran, metode_pembayaran) 
         VALUES 
         ('$id_pelanggan', '$nama_tamu', '$email_tamu', '$telepon_tamu', '$checkin', '$checkout', '$total_bayar', '$status_pembayaran', '$metode_pembayaran')
     ";
-    
-    if (!mysqli_query($conn, $query_insert_reservasi)) {
-        throw new Exception("Gagal menyimpan data reservasi.");
-    }
+    if (!mysqli_query($conn, $query_insert_reservasi)) throw new Exception("Gagal menyimpan data reservasi.");
 
     $id_reservasi = mysqli_insert_id($conn);
 
@@ -77,32 +67,17 @@ try {
         INSERT INTO detail_reservasi (id_reservasi, id_kamar, harga_saat_itu) 
         VALUES ('$id_reservasi', '$id_kamar', '$harga_saat_itu')
     ";
-
-    if (!mysqli_query($conn, $query_insert_detail)) {
-        throw new Exception("Gagal menyimpan detail kamar.");
-    }
+    if (!mysqli_query($conn, $query_insert_detail)) throw new Exception("Gagal menyimpan detail kamar.");
 
     $query_update_kamar = "UPDATE kamar SET status = 0 WHERE id_kamar = '$id_kamar'";
-
-    if (!mysqli_query($conn, $query_update_kamar)) {
-        throw new Exception("Gagal memperbarui status kamar.");
-    }
+    if (!mysqli_query($conn, $query_update_kamar)) throw new Exception("Gagal memperbarui status kamar.");
 
     mysqli_commit($conn);
-
-    // 7. PENGALIHAN HALAMAN LANGSUNG KE DASHBOARD
-    echo "<script>
-            alert('Pemesanan berhasil! Silakan lakukan pembayaran tunai saat Anda Check-In di hotel.'); 
-            window.location.href='homeuser.php'; 
-          </script>";
+    
+    echo "SUKSES";
 
 } catch (Exception $e) {
-    // 8. ROLLBACK JIKA GAGAL
     mysqli_rollback($conn);
-    $pesan_error = $e->getMessage();
-    echo "<script>
-            alert('Terjadi Kesalahan: $pesan_error'); 
-            window.history.back();
-          </script>";
+    echo "ERROR: " . $e->getMessage();
 }
 ?>

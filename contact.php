@@ -31,8 +31,8 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     <aside class="sidebar">
         <div class="sidebar-menu">
             <a href="homeuser.php" class="sidebar-item"><i class="fa-solid fa-hotel"></i> Dashboard</a>
-            <a href="Room.php" class="sidebar-item active"><i class="fa-solid fa-bed"></i> Room</a>
-            <a href="contact.php" class="sidebar-item"><i class="fa-solid fa-envelope"></i> Contact</a>
+            <a href="Room.php" class="sidebar-item"><i class="fa-solid fa-bed"></i> Room</a>
+            <a href="contact.php" class="sidebar-item active"><i class="fa-solid fa-envelope"></i> Contact</a>
         </div>
     </aside>
 
@@ -81,17 +81,17 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                         <p class="team-desc">Sebagai Backend Developer, saya berfokus pada arsitektur sistem dan pengelolaan database untuk memastikan data pengguna tersimpan dengan aman dan aplikasi merespons permintaan dengan cepat.</p>
                         
                         <div class="social-links">
-                            <a href="https://linkedin.com/in/username_yusuf" target="_blank" class="social-item">
+                            <a href="https://www.linkedin.com/in/yusupardiansyahd?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-linkedin.webp" alt="LinkedIn" class="social-icon-img">
-                                <span class="social-username">@yusuf_linkedin</span>
+                                <span class="social-username">@Yusuf Ardiansyah Dwiharjo</span>
                             </a>
-                            <a href="https://instagram.com/username_yusuf" target="_blank" class="social-item">
+                            <a href="https://www.instagram.com/yusupard.i?igsh=OG0yMnQzcHR0Mmpt" target="_blank" class="social-item">
                                 <i class="fa-brands fa-instagram social-icon-img" style="color: #E1306C; font-size: 32px;"></i>
-                                <span class="social-username">@yusuf_ig</span>
+                                <span class="social-username">@yusupard.i</span>
                             </a>
                             <a href="https://wa.me/6281234567890" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-wa.avif" alt="WhatsApp" class="social-icon-img">
-                                <span class="social-username">+62 812-3456-7890</span>
+                                <span class="social-username">+62 857-7459-6525</span>
                             </a>
                         </div>
                     </div>
@@ -105,17 +105,17 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                         <p class="team-desc">Sebagai Fullstack Developer, saya berfokus pada integrasi menyeluruh antara antarmuka pengguna (Frontend) dan logika server (Backend) untuk menciptakan pengalaman aplikasi yang mulus dari ujung ke ujung.</p>
                        
                         <div class="social-links">
-                            <a href="https://linkedin.com/in/username_fahrezi" target="_blank" class="social-item">
+                            <a href="https://www.linkedin.com/in/muhammad-fahrezi-nasution-0205a1394" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-linkedin.webp" alt="LinkedIn" class="social-icon-img">
-                                <span class="social-username">@fahrezi_linkedin</span>
+                                <span class="social-username">@Muhammad Fahrezi Nasution</span>
                             </a>
-                            <a href="https://instagram.com/username_fahrezi" target="_blank" class="social-item">
+                            <a href="https://www.instagram.com/fhrezz_y/" target="_blank" class="social-item">
                                 <i class="fa-brands fa-instagram social-icon-img" style="color: #E1306C; font-size: 32px;"></i>
-                                <span class="social-username">@fahrezi_ig</span>
+                                <span class="social-username">@fhrezz_y</span>
                             </a>
-                            <a href="https://wa.me/6281234567890" target="_blank" class="social-item">
+                            <a href="https://wa.me/6285761464600" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-wa.avif" alt="WhatsApp" class="social-icon-img">
-                                <span class="social-username">+62 812-3456-7890</span>
+                                <span class="social-username">+62 857-6146-4600</span>
                             </a>
                         </div>
                     </div>
@@ -129,17 +129,17 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                         <p class="team-desc">Sebagai Frontend Developer, saya berfokus pada menerjemahkan desain kreatif menjadi kode yang bersih dan interaktif untuk menghadirkan pengalaman pengguna yang modern, fungsional, dan nyaman di setiap perangkat.</p>
                         
                         <div class="social-links">
-                            <a href="https://linkedin.com/in/username_fikri" target="_blank" class="social-item">
+                            <a href="https://www.linkedin.com/in/fikrii-abdillah-khoiristi-802245390?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-linkedin.webp" alt="LinkedIn" class="social-icon-img">
-                                <span class="social-username">@fikri_linkedin</span>
+                                <span class="social-username">@Fikrii Abdillah Khoiristi</span>
                             </a>
-                            <a href="https://instagram.com/username_fikri" target="_blank" class="social-item">
+                            <a href="https://www.instagram.com/abdllh_k.h?igsh=enpxNG9wZHBjanM2" target="_blank" class="social-item">
                                 <i class="fa-brands fa-instagram social-icon-img" style="color: #E1306C; font-size: 32px;"></i>
                                 <span class="social-username">@fikri_ig</span>
                             </a>
                             <a href="https://wa.me/6281234567890" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-wa.avif" alt="WhatsApp" class="social-icon-img">
-                                <span class="social-username">+62 812-3456-7890</span>
+                                <span class="social-username">+62 877-6142-9436</span>
                             </a>
                         </div>
                     </div>

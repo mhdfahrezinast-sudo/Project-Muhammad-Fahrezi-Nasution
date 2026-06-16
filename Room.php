@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Mengelola Session di Frontend sesuai diagram
 $sudah_login = false;
 $nama_user = "";
 if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
@@ -14,7 +13,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ho-Telyu.com Clone - Your Trip Starts Here</title>
+    <title>Room - Ho-Telyu.com</title>
     <link rel="stylesheet" href="css/room.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,7 +29,6 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     </aside>
 
     <div class="main-wrapper">
-        
         <nav class="navbar">
             <div class="nav-left">
                 <i class="fa-solid fa-bars hamburger"></i>
@@ -51,19 +49,11 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
         </nav>
 
         <main class="container">
-            
             <section class="hero-section">
                 <div class="hero-overlay-text">
                     <h1>Ho-Telyu</h1>
                 </div>
             </section>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <p style="color: #718096; font-size: 14px;">Ketersediaan kamar ditampilkan secara Real-Time.</p>
-                <button id="btn-refresh-kamar" style="background: #287dfa; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;">
-                    <i class="fa-solid fa-arrows-rotate"></i> Refresh Data
-                </button>
-            </div>
 
             <div class="room-category">
                 <h2>Single Room</h2>
@@ -74,15 +64,9 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <h2>Double Room</h2>
                 <div id="container-double" class="room-container"></div>
             </div>
-
         </main>
     </div>
 
-    <script>
-        window.isLoggedIn = <?php echo $sudah_login ? 'true' : 'false'; ?>;
-    </script>
-    
     <script src="js/app.js"></script>
-
 </body>
 </html>
