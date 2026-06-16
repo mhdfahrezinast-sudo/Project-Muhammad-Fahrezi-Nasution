@@ -14,7 +14,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Ho-Telyu.com</title>
-    <link rel="stylesheet" href="css/home1.css">
+    <link rel="stylesheet" href="css/home1.css?v=99">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
@@ -66,6 +66,6 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
         </main>
     </div>
 
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=2"></script>
 </body>
 </html>

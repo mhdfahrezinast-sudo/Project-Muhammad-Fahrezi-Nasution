@@ -23,7 +23,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/contact.css?v=99">
 </head>
 <body>
 
@@ -74,14 +74,14 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                         <div class="avatar-container">
                             <img src="asset/home1/logo-profile-yusuf.jpg" alt="Foto Anggota" class="profile-img">
                         </div>
-                        <h3>Yusuf Ardiansyah Dwiharjo</h3>
+                        <h3>Yusup Ardiansyah Dwiharjo</h3>
                         <div class="team-role">Backend Developer</div>
                         <p class="team-desc">Sebagai Backend Developer, saya berfokus pada arsitektur sistem dan pengelolaan database untuk memastikan data pengguna tersimpan dengan aman dan aplikasi merespons permintaan dengan cepat.</p>
                         
                         <div class="social-links">
                             <a href="https://www.linkedin.com/in/yusupardiansyahd?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-item">
                                 <img src="asset/home1/logo-linkedin.webp" alt="LinkedIn" class="social-icon-img">
-                                <span class="social-username">@Yusuf Ardiansyah Dwiharjo</span>
+                                <span class="social-username">@Yusup Ardiansyah Dwiharjo</span>
                             </a>
                             <a href="https://www.instagram.com/yusupard.i?igsh=OG0yMnQzcHR0Mmpt" target="_blank" class="social-item">
                                 <i class="fa-brands fa-instagram social-icon-img" style="color: #E1306C; font-size: 32px;"></i>

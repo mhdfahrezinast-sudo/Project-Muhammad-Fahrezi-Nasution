@@ -1,4 +1,3 @@
-
 :root {
     --trip-blue: #287dfa;
     --trip-blue-hover: #1a66d4;
@@ -8,6 +7,7 @@
     --card-bg: #FFFFFF;
 }
 
+/* ==================== RESET ==================== */
 * {
     margin: 0;
     padding: 0;
@@ -16,14 +16,14 @@
 }
 
 body {
-    background-color: var(--bg-light);
-    color: var(--text-dark);
-    line-height: 1.6;
+    background: #f5f7fa;
     min-height: 100vh;
     display: flex;
+    color: #333;
     overflow-x: hidden;
 }
 
+/* ==================== SIDEBAR ==================== */
 .sidebar {
     width: 240px;
     background: white;
@@ -61,16 +61,26 @@ body {
     color: #718096;
 }
 
-.sidebar-item:hover, .sidebar-item.active {
+.sidebar-item:hover {
     background: #f7fafc;
-    color: var(--trip-blue);
+    color: #287dfa;
+}
+
+.sidebar-item:hover i {
+    color: #287dfa;
+}
+
+.sidebar-item.active {
+    background: #edf2f7;
+    color: #287dfa;
     font-weight: bold;
 }
 
-.sidebar-item:hover i, .sidebar-item.active i {
-    color: var(--trip-blue);
+.sidebar-item.active i {
+    color: #287dfa;
 }
 
+/* ==================== MAIN WRAPPER ==================== */
 .main-wrapper {
     flex: 1;
     margin-left: 240px;
@@ -79,6 +89,7 @@ body {
     transition: margin-left 0.3s ease;
 }
 
+/* ==================== NAVBAR ==================== */
 .navbar {
     position: fixed;
     top: 0;
@@ -141,11 +152,13 @@ body {
 
 .btn-signin:hover { background: var(--trip-blue-hover); }
 
+/* ==================== CONTAINER (CONTACT) ==================== */
 .container {
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 100px 30px 40px;
+    /* DISAMAKAN DENGAN ROOM & HOME (90px, bukan 100px) */
+    padding: 90px 30px 40px; 
     position: relative;
     z-index: 2;
 }
@@ -407,13 +420,11 @@ header p {
 
 .footer-links a:hover { color: var(--trip-blue); }
 
-
 @media screen and (max-width: 992px) {
     .sidebar { transform: translateX(-240px); z-index: 999; }
     .main-wrapper { margin-left: 0; }
     .navbar { left: 0; padding: 0 20px; }
     .nav-right a { display: none; }
-
     body.sidebar-toggled .sidebar { transform: translateX(0); }
 }
 

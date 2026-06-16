@@ -51,6 +51,10 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
             <section class="hero-section">
                 <div class="hero-overlay-text">
                     <h1>Ho-Telyu</h1>
+                    <div class="hero-badges">
+                        <span><i class="fa-solid fa-circle-check"></i> Secure payment</span>
+                        <span><i class="fa-solid fa-circle-check"></i> Support in approx. 30s</span>
+                    </div>
                 </div>
             </section>
 

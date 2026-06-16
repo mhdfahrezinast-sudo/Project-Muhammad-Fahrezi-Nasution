@@ -2,7 +2,7 @@
 session_start();
 include "koneksi.php";
 
-if (!isset($_SESSION['admin_login']) || $_SESSION['admin_login'] !== true) {
+if (!isset($_SESSION['login_admin']) || $_SESSION['login_admin'] !== true) {
     header("Location: login.php");
     exit;
 }
