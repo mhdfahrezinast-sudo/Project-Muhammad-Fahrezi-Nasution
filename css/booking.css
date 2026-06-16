@@ -1,4 +1,3 @@
-/* Variables untuk Tema Telkom University */
 :root {
     --telu-red: #B11116;
     --telu-red-hover: #8C0D11;
@@ -15,7 +14,6 @@
     --radius-lg: 16px;
 }
 
-/* Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -29,7 +27,6 @@ body {
     line-height: 1.6;
 }
 
-/* Header Navbar */
 header {
     background-color: var(--white);
     box-shadow: var(--shadow-sm);
@@ -58,7 +55,6 @@ header {
     color: var(--success-green);
 }
 
-/* Layout Container */
 .booking-container {
     max-width: 1200px;
     margin: 2rem auto;
@@ -69,7 +65,6 @@ header {
     align-items: start;
 }
 
-/* Cards */
 .card {
     background: var(--white);
     border-radius: var(--radius-lg);
@@ -88,7 +83,6 @@ header {
     gap: 0.5rem;
 }
 
-/* Form Styles */
 .form-fieldset {
     border: none;
     padding: 0;
@@ -128,7 +122,6 @@ input:focus, textarea:focus {
     box-shadow: 0 0 0 3px rgba(177, 17, 22, 0.1);
 }
 
-/* Summary Card */
 .summary-card {
     position: sticky;
     top: 5.5rem;
@@ -161,10 +154,16 @@ input:focus, textarea:focus {
     box-shadow: var(--shadow-sm);
 }
 
-.status-available { background-color: var(--success-green); }
-.status-unavailable { background-color: var(--danger-red); }
+.status-available { 
+    background-color: var(--success-green); 
+}
+.status-unavailable { 
+    background-color: var(--danger-red); 
+}
 
-.summary-content { padding: 1.5rem; }
+.summary-content { 
+    padding: 1.5rem;
+}
 
 .room-title {
     font-size: 1.5rem;
@@ -194,7 +193,6 @@ input:focus, textarea:focus {
     font-weight: normal;
 }
 
-/* Calculation Details */
 .calc-details {
     background-color: var(--light-bg);
     padding: 1rem;
@@ -218,7 +216,7 @@ input:focus, textarea:focus {
     margin-top: 0.5rem;
 }
 
-/* Buttons & Utilities */
+
 .btn {
     width: 100%;
     padding: 1rem;
@@ -239,8 +237,14 @@ input:focus, textarea:focus {
     margin-bottom: 1rem;
 }
 
-.btn-primary:hover:not(:disabled) { background-color: var(--telu-red-hover); }
-.btn-primary:disabled { background-color: #cccccc; cursor: not-allowed; }
+.btn-primary:hover:not(:disabled) { 
+    background-color: var(--telu-red-hover);
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc; 
+    cursor: not-allowed;
+}
 
 .btn-secondary {
     background-color: transparent;
@@ -253,12 +257,14 @@ input:focus, textarea:focus {
     border-color: var(--medium-gray);
 }
 
-.bg-danger { background-color: var(--danger-red) !important; }
-.mt-2 { margin-top: 2rem; }
+.bg-danger { 
+    background-color: var(--danger-red) !important; 
+}
 
-
-/* ... [Semua CSS sebelumnya dari pesan sebelumnya tetap sama, tambahkan ini di bagian bawah] ... */
-
+.mt-2 { 
+    margin-top: 2rem;
+}
+ 
 select {
     width: 100%;
     padding: 0.75rem 1rem;
@@ -269,7 +275,7 @@ select {
     color: var(--dark-gray);
     transition: all 0.3s ease;
     cursor: pointer;
-    appearance: none; /* Membuat tampilan select lebih bersih */
+    appearance: none;
 }
 
 select:focus {
@@ -278,7 +284,6 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(177, 17, 22, 0.1);
 }
 
-/* Responsive */
 @media (max-width: 900px) {
     .booking-container { grid-template-columns: 1fr; }
     .summary-card { position: static; order: -1; }

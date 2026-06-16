@@ -118,7 +118,6 @@ body {
     flex:1;
 }
 
-/* Tombol Hamburger Ditampilkan Terus */
 .hamburger{
     display:block;
     font-size:18px;
@@ -186,29 +185,103 @@ body.sidebar-toggled .navbar {
 }
 
 .icon-wrapper {
-    width: 54px; height: 54px; background-color: #ebf4ff; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    width: 54px; 
+    height: 54px;
+    background-color: #ebf4ff; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin: 0 auto 20px;
 }
-.icon-wrapper span { color: var(--primary-color); font-size: 24px; }
-.card h3 { font-size: 18px; margin-bottom: 8px; color: #2d3748; }
-.highlight-text { font-weight: bold; color: var(--primary-color); font-size: 15px; }
 
-.bottom-section { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-.contact-form h2, .faq-section h2 { font-size: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 24px; color: #2d3748; }
+.icon-wrapper span { 
+    color: var(--primary-color); 
+    font-size: 24px;
+}
 
-.form-group { margin-bottom: 20px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; color: #4a5568; margin-bottom: 8px; }
+.card h3 { 
+    font-size: 18px; 
+    margin-bottom: 8px; 
+    color: #2d3748;
+}
+
+.highlight-text { 
+    font-weight: bold; 
+    color: var(--primary-color); 
+    font-size: 15px; 
+}
+
+.bottom-section { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px; 
+}
+
+.contact-form h2, .faq-section h2 { 
+    font-size: 20px; 
+    border-bottom: 1px solid var(--border-color); 
+    padding-bottom: 16px; 
+    margin-bottom: 24px; 
+    color: #2d3748; 
+}
+
+.form-group { 
+    margin-bottom: 20px;
+}
+
+.form-group label { 
+    display: block;
+    font-size: 13px; 
+    font-weight: 600; 
+    color: #4a5568; 
+    margin-bottom: 8px;
+}
+
 .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 12px 14px; border: 1px solid #cbd5e0; border-radius: 8px; font-family: inherit;
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 1px solid #cbd5e0; 
+    border-radius: 8px;
+    font-family: inherit;
 }
-.btn-primary { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
 
-.faq-item { border-bottom: 1px solid var(--border-color); }
-.faq-toggle {
-    width: 100%; background: none; border: none; display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 0; font-size: 15px; font-weight: 600; color: #2d3748; cursor: pointer; text-align: left;
+.btn-primary { 
+    width: 100%; 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    cursor: pointer; 
 }
-.faq-content { display: none; padding-bottom: 16px; color: var(--text-muted); font-size: 14px; }
+
+.faq-item { 
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.faq-toggle {
+    width: 100%; 
+    background: none; 
+    border: none; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748; 
+    cursor: pointer; 
+    text-align: left;
+}
+
+.faq-content { 
+    display: none; 
+    padding-bottom: 16px;
+    color: var(--text-muted);
+    font-size: 14px; 
+}
 
 
 @media (max-width: 992px) {

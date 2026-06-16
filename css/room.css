@@ -172,7 +172,6 @@ body{
     background:#1a66d4;
 }
 
-/* ==================== CONTENT ==================== */
 .container{
     max-width:1200px;
     width:100%;
@@ -180,7 +179,6 @@ body{
     padding:90px 30px 40px;
 }
 
-/* ==================== HERO SECTION (DISERAGAMKAN 100%) ==================== */
 .hero-section{
     background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%), url('../asset/home1/Bg1Fuji.png');
     background-size:cover;
@@ -191,7 +189,7 @@ body{
     position:relative;
     margin-bottom:90px;
     display: flex;
-    align-items: flex-end; /* Memaksa teks rata bawah */
+    align-items: flex-end; 
 }
 
 .hero-overlay-text{
@@ -221,7 +219,6 @@ body{
     color:#26db72;
 }
 
-/* ==================== LOGIKA TOGGLE SIDEBAR (DESKTOP) ==================== */
 body.sidebar-toggled .sidebar {
     transform: translateX(-240px);
 }
@@ -233,7 +230,6 @@ body.sidebar-toggled .navbar {
 }
 
 
-/* ==================== SEARCH BOX ==================== */
 .search-wrapper{
     position:absolute;
     left:40px;
@@ -312,7 +308,6 @@ body.sidebar-toggled .navbar {
     background:#1a66d4;
 }
 
-/* ==================== ROOM SECTION ==================== */
 
 .room-section{
     margin-top:50px;
@@ -346,14 +341,12 @@ body.sidebar-toggled .navbar {
     text-decoration:underline;
 }
 
-/* GRID KAMAR */
 .room-container{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
     gap:20px;
 }
 
-/* CARD */
 .room-card{
     background:white;
     border-radius:14px;
@@ -367,7 +360,6 @@ body.sidebar-toggled .navbar {
     box-shadow:0 8px 20px rgba(0,0,0,0.12);
 }
 
-/* FOTO */
 .room-card img{
     width:100%;
     height:240px;
@@ -375,7 +367,6 @@ body.sidebar-toggled .navbar {
     display:block;
 }
 
-/* JUDUL */
 .room-card h3{
     padding:16px;
     text-align:center;
@@ -384,7 +375,6 @@ body.sidebar-toggled .navbar {
     color:#333;
 }
 
-/* ==================== ISI DALAM ROOM CARD ==================== */
 .room-card p {
     padding: 0 16px;
     color: #4a5568;
@@ -400,7 +390,6 @@ body.sidebar-toggled .navbar {
     margin-top: -5px; 
 }
 
-/* ==================== TOMBOL ROOM CARD ==================== */
 .btn-card {
     display: block;
     width: calc(100% - 32px); 
@@ -441,9 +430,7 @@ body.sidebar-toggled .navbar {
     cursor: not-allowed;
 }
 
-/* ==================== RESPONSIVE (HP) ==================== */
 @media screen and (max-width: 992px) {
-    /* Set default HP (Tertutup) */
     .sidebar {
         transform: translateX(-240px); 
         z-index: 999;
@@ -461,7 +448,6 @@ body.sidebar-toggled .navbar {
     .room-container{
         grid-template-columns:repeat(2,1fr);
     }
-    /* Jika tombol ditekan di HP (Terbuka) */
     body.sidebar-toggled .sidebar {
         transform: translateX(0);
     }

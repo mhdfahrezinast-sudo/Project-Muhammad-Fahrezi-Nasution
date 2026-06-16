@@ -12,7 +12,6 @@ body{
     color:#333;
 }
 
-/* ==================== SIDEBAR ==================== */
 .sidebar{
     width:240px;
     background:white;
@@ -67,7 +66,6 @@ body{
 .sidebar-item.active i{
     color:#287dfa;
 }
-/* ==================== MAIN WRAPPER ==================== */
 .main-wrapper{
     flex:1;
     margin-left:240px;
@@ -75,7 +73,6 @@ body{
     flex-direction:column;
 }
 
-/* ==================== NAVBAR ==================== */
 .navbar{
     position:fixed;
     top:0;
@@ -166,7 +163,6 @@ body{
     background:#1a66d4;
 }
 
-/* ==================== CONTENT ==================== */
 .container{
     max-width:1200px;
     width:100%;
@@ -177,7 +173,7 @@ body{
 
 .hero-section {
   width: 100%;
-  height: 370px; /* sesuai tinggi kanvas di screenshot */
+  height: 370px;
   border-radius: 16px;
   background-image: url('../asset/home1/Bg1Fuji.png');
   background-size: cover;
@@ -221,7 +217,6 @@ body{
     color:#26db72;
 }
 
-/* ==================== FASILITAS ==================== */
 :root {
     --primary-blue: #0054d6;
     --dark-blue: #0f294d;
@@ -309,7 +304,6 @@ body {
     background-color: var(--dark-blue);
 }
 
-/* --- FACILITIES GRID --- */
 .facilities-section {
     max-width: 1200px;
     margin: 80px auto;
@@ -404,7 +398,6 @@ body {
 }
 
 
-/* Container Footer Utama */
 .site-footer {
     background-color: #f2f5f9;
     padding: 60px 0 40px;
@@ -417,7 +410,6 @@ body {
     padding: 0 40px; 
 }
 
-/* Layout Kolom Atas */
 .footer-top {
     display: flex;
     flex-wrap: wrap;
@@ -504,7 +496,6 @@ body {
     margin-top: 24px;
 }
 
-/* Garis Pemisah & Bagian Bawah */
 .footer-divider {
     border: none;
     border-top: 1px solid #e2e8f0;
@@ -558,7 +549,6 @@ body {
 }
 
 
-/* ==================== RESPONSIVE ==================== */
 @media screen and (max-width:1200px){
     .coupon-grid{
         grid-template-columns:repeat(2,1fr);

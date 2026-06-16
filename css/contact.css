@@ -1,6 +1,4 @@
-/* ==========================================================================
-   1. RESET & VARIABEL WARNA (Disamakan dengan Tema)
-   ========================================================================== */
+
 :root {
     --trip-blue: #287dfa;
     --trip-blue-hover: #1a66d4;
@@ -26,7 +24,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ==================== SIDEBAR ==================== */
 .sidebar {
     width: 240px;
     background: white;
@@ -74,7 +71,6 @@ body {
     color: var(--trip-blue);
 }
 
-/* ==================== MAIN WRAPPER ==================== */
 .main-wrapper {
     flex: 1;
     margin-left: 240px;
@@ -83,7 +79,6 @@ body {
     transition: margin-left 0.3s ease;
 }
 
-/* ==================== NAVBAR ==================== */
 .navbar {
     position: fixed;
     top: 0;
@@ -106,7 +101,6 @@ body {
     gap: 12px;
 }
 
-/* HAMBURGER SELALU DITAMPILKAN AGAR BISA TOGGLE DI DESKTOP */
 .hamburger {
     display: block;
     font-size: 18px;
@@ -147,7 +141,6 @@ body {
 
 .btn-signin:hover { background: var(--trip-blue-hover); }
 
-/* ==================== CONTAINER & BACKGROUND PATTERN ==================== */
 .container {
     max-width: 1200px;
     width: 100%;
@@ -179,7 +172,6 @@ body {
     pointer-events: none;
 }
 
-/* ==================== LOGIKA TOGGLE SIDEBAR (DESKTOP) ==================== */
 body.sidebar-toggled .sidebar {
     transform: translateX(-240px);
 }
@@ -190,7 +182,6 @@ body.sidebar-toggled .navbar {
     left: 0;
 }
 
-/* ==================== KONTEN CONTACT ==================== */
 header {
     text-align: center;
     margin-bottom: 50px;
@@ -218,7 +209,6 @@ header p {
     gap: 40px;
 }
 
-/* GRID PROFIL TIM */
 .team-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -288,14 +278,13 @@ header p {
     min-height: 54px;
 }
 
-/* ==================== LAYOUT SOSIAL MEDIA BARU (VERTIKAL/LIST) ==================== */
 .social-links {
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Menyusun konten rata kiri */
+    align-items: flex-start; 
     gap: 12px; 
     margin: 10px auto 0;
-    width: fit-content; /* Membuat blok list berada di tengah card */
+    width: fit-content; 
 }
 
 .social-item {
@@ -310,7 +299,7 @@ header p {
 }
 
 .social-item:hover {
-    transform: translateX(5px); /* Animasi geser dikit saat di-hover */
+    transform: translateX(5px);
     color: var(--trip-blue);
 }
 
@@ -324,14 +313,16 @@ header p {
     justify-content: center;
 }
 
-/* --- FAQ SECTION --- */
 .faq-section {
     max-width: 800px;
     margin: 60px auto 40px;
     padding: 0 20px;
 }
 
-.faq-section h2 { text-align: center; margin-bottom: 30px; }
+.faq-section h2 { 
+    text-align: center; 
+    margin-bottom: 30px;
+}
 
 .faq-item {
     background-color: var(--white);
@@ -352,8 +343,13 @@ header p {
     list-style: none;
 }
 
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary:hover { background-color: #f8fafc; }
+.faq-item summary::-webkit-details-marker { 
+    display: none;
+}
+
+.faq-item summary:hover { 
+    background-color: #f8fafc;
+}
 
 .faq-content {
     padding: 0 20px 20px 20px;
@@ -368,7 +364,6 @@ header p {
     transition: transform 0.3s ease;
 }
 
-/* ==================== FOOTER ==================== */
 .footer {
     background: white;
     border-top: 1px solid #e6e8eb;
@@ -412,7 +407,7 @@ header p {
 
 .footer-links a:hover { color: var(--trip-blue); }
 
-/* ==================== RESPONSIVE KHUSUS (HP) ==================== */
+
 @media screen and (max-width: 992px) {
     .sidebar { transform: translateX(-240px); z-index: 999; }
     .main-wrapper { margin-left: 0; }

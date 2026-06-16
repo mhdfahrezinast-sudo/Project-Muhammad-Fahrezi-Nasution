@@ -1,6 +1,5 @@
 <?php
 session_start();
-// include "koneksi.php"; // Buka comment ini jika halaman contact butuh koneksi database
 
 $sudah_login = false;
 $nama_user = "";
@@ -46,7 +45,6 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <div class="logo">Ho-Telyu<span>.com</span></div>
             </div>
             <div class="nav-right">
-                <a href="reservasi.php">Reservation</a>
                 <a href="customer_support.php">Customer support</a>
                 
                 <?php if ($sudah_login): ?>
