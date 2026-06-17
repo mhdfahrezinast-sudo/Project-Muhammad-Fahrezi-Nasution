@@ -49,8 +49,8 @@ $kamar = mysqli_fetch_assoc($queryKamar);
           data-status="<?= $kamar['status']; ?>">
         
         <section class="form-section">
-            <form id="bookingForm" onsubmit="event.preventDefault(); prosesBookingAJAX();" class="card">                
-                <input type="hidden" name="id_kamar" value="<?= $kamar['id_kamar']; ?>">
+            <form id="bookingForm" onsubmit="event.preventDefault(); prosesBookingAJAX();" class="card">                <input type="hidden" name="id_kamar" value="<?= $kamar['id_kamar']; ?>">
+                
                 <h2 class="section-title"><i class="fa-regular fa-address-card"></i> Detail Tamu</h2>
                 <fieldset class="form-fieldset">
                     <div class="form-group">
