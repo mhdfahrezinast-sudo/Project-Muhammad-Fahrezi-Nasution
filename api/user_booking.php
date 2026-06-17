@@ -14,12 +14,12 @@ if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
 
 $id_pelanggan = $_SESSION['id_pelanggan'];
 
-$id_kamar          = mysqli_real_escape_string($conn, $_POST['id_kamar']);
-$nama_tamu         = mysqli_real_escape_string($conn, $_POST['namaLengkap']);
-$email_tamu        = mysqli_real_escape_string($conn, $_POST['email']);
-$telepon_tamu      = mysqli_real_escape_string($conn, $_POST['telepon']);
-$checkin           = mysqli_real_escape_string($conn, $_POST['checkin']);
-$checkout          = mysqli_real_escape_string($conn, $_POST['checkout']);
+$id_kamar = mysqli_real_escape_string($conn, $_POST['id_kamar']);
+$nama_tamu = mysqli_real_escape_string($conn, $_POST['namaLengkap']);
+$email_tamu = mysqli_real_escape_string($conn, $_POST['email']);
+$telepon_tamu = mysqli_real_escape_string($conn, $_POST['telepon']);
+$checkin = mysqli_real_escape_string($conn, $_POST['checkin']);
+$checkout = mysqli_real_escape_string($conn, $_POST['checkout']);
 $metode_pembayaran = mysqli_real_escape_string($conn, $_POST['metode_pembayaran']);
 
 $date_in  = new DateTime($checkin);
@@ -30,7 +30,7 @@ if ($date_out <= $date_in) {
     exit;
 }
 
-$interval      = $date_in->diff($date_out);
+$interval = $date_in->diff($date_out);
 $lama_menginap = $interval->days;
 
 mysqli_begin_transaction($conn);

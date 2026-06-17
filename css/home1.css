@@ -1,4 +1,4 @@
-/* ==================== RESET ==================== */
+
 *{
     margin:0;
     padding:0;
@@ -14,7 +14,6 @@ body{
     overflow-x: hidden;
 }
 
-/* ==================== SIDEBAR ==================== */
 .sidebar{
     width:240px;
     background:white;
@@ -71,7 +70,6 @@ body{
     color:#287dfa;
 }
 
-/* ==================== MAIN WRAPPER ==================== */
 .main-wrapper{
     flex:1;
     margin-left:240px;
@@ -80,7 +78,6 @@ body{
     transition: margin-left 0.3s ease;
 }
 
-/* ==================== NAVBAR ==================== */
 .navbar{
     position:fixed;
     top:0;
@@ -104,12 +101,13 @@ body{
     flex:1;
 }
 
-.hamburger{
-    display:block;
-    font-size:18px;
-    cursor:pointer;
-    color:#4a5568;
+.hamburger {
+    display: block;
+    font-size: 18px;
+    cursor: pointer;
+    color: #4a5568;
     margin-right: 10px;
+    flex-shrink: 0;
 }
 
 .logo_tel-u img{
@@ -179,7 +177,6 @@ body{
     padding:90px 30px 40px;
 }
 
-/* ==================== HERO SECTION (HOME) ==================== */
 .hero-section{
     background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%), url('../asset/home1/Bg1Fuji.png');
     background-size:cover;
@@ -220,7 +217,6 @@ body{
     color:#26db72;
 }
 
-/* ==================== ROOT VARIABLES ==================== */
 :root {
     --primary-blue: #0054d6;
     --dark-blue: #0f294d;
@@ -231,7 +227,6 @@ body{
     --transition: all 0.3s ease;
 }
 
-/* ==================== FACILITIES SECTION ==================== */
 .facilities-section {
     max-width: 1200px;
     margin: 80px auto;
@@ -325,7 +320,6 @@ body{
     font-size: 18px;
 }
 
-/* ==================== FOOTER ==================== */
 .site-footer {
     background-color: #f2f5f9;
     padding: 60px 0 40px;
@@ -492,45 +486,14 @@ body.sidebar-toggled .navbar {
     }
 }
 
-@media screen and (max-width: 992px) {
-
-    .hamburger {
-        display: block !important;
-        position: relative;
-        z-index: 9999 !important;
-        cursor: pointer;
-    }
-    
-
-    .nav-left {
-        position: relative;
-        z-index: 9999;
-    }
-
-   
-    .sidebar {
-        transform: translateX(-240px); 
-        z-index: 999;
-    }
- 
-    body.sidebar-toggled .sidebar {
-        transform: translateX(0);
-    }
-
-
-    .main-wrapper {
-        margin-left: 0 !important;
-    }
-    .navbar {
-        left: 0 !important;
-        padding: 0 15px !important;
-    }
-
-    .nav-right a:not(.btn-logout):not(.btn-signin) {
-        display: none;
-    }
+@media (max-width: 992px) {
+    .sidebar { transform: translateX(-240px); }
+    .main-wrapper { margin-left: 0; }
+    .navbar { left: 0; }
+    body.sidebar-toggled .sidebar { transform: translateX(0); }
 }
-@media screen and (max-width: 768px) {
+
+@media (max-width: 768px) {
     .container {
         padding: 80px 15px 40px;
     }
@@ -539,57 +502,5 @@ body.sidebar-toggled .navbar {
     .logo_tel-u img { height: 32px; }
     .hamburger { font-size: 20px; }
 
-    .search-nav { display: none; }
-    
-    .hero-section {
-        min-height: 240px;
-        padding: 20px;
-        margin-bottom: 280px;
-    }
-    .hero-overlay-text h1 {
-        font-size: 28px;
-        text-align: center;
-    }
-    .hero-badges {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-    .search-wrapper {
-        left: 10px;
-        right: 10px;
-        bottom: -260px;
-    }
-    .search-box {
-        flex-direction: column;
-        height: auto;
-        gap: 12px;
-    }
-    .input-block {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #edf2f7;
-        padding: 10px 0;
-    }
-    .search-trigger-btn {
-        width: 100%;
-        height: 50px;
-        justify-content: center;
-    }
-    .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-    .room-container {
-        grid-template-columns: 1fr;
-    }
-    .footer-content { 
-        flex-direction: column; 
-        align-items: flex-start; 
-        gap: 12px;
-    }
-    .footer-links { 
-        flex-direction: column; 
-        gap: 12px; 
-    }
+    .bottom-section { grid-template-columns: 1fr; }
 }

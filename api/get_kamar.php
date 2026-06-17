@@ -21,18 +21,18 @@ if (!empty($tipe)) {
             $hargaFormat = number_format($room['harga_per_malam'], 0, ',', '.');
 
             echo '<div class="room-card">';
-            echo '    <img src="' . $imgPath . '" alt="' . htmlspecialchars($room['nama_tipe']) . '">';
-            echo '    <h3>Room ' . htmlspecialchars($room['nomor_kamar']) . '</h3>';
-            echo '    <p>Rp ' . $hargaFormat . ' / malam</p>';
+            echo '<img src="' . $imgPath . '" alt="' . htmlspecialchars($room['nama_tipe']) . '">';
+            echo '<h3>Room ' . htmlspecialchars($room['nomor_kamar']) . '</h3>';
+            echo '<p>Rp ' . $hargaFormat . ' / malam</p>';
 
             if ($room['status'] == 1) {
                 if ($sudah_login) {
-                    echo '    <a href="booking.php?id_kamar=' . $room['id_kamar'] . '" class="btn-card btn-available">Pesan</a>';
+                    echo '<a href="booking.php?id_kamar=' . $room['id_kamar'] . '" class="btn-card btn-available">Pesan</a>';
                 } else {
-                    echo '    <a href="login.php" class="btn-card btn-login-required">Login untuk Pesan</a>';
+                    echo '<a href="login.php" class="btn-card btn-login-required">Login untuk Pesan</a>';
                 }
             } else {
-                echo '    <button class="btn-card btn-unavailable" disabled>Tidak Tersedia</button>';
+                echo '<button class="btn-card btn-unavailable" disabled>Tidak Tersedia</button>';
             }
             echo '</div>';
         }

@@ -26,8 +26,11 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
             <a href="homeuser.php" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Dashboard</a>
             <a href="Room.php" class="sidebar-item "><i class="fa-solid fa-bed"></i> Room</a>
             <a href="contact.php" class="sidebar-item"><i class="fa-solid fa-envelope"></i> Contact</a>
+            
+            <a href="customer_support.php" class="sidebar-item"><i class="fa-solid fa-headset"></i> Customer Support</a>
         </div>
     </aside>
+
 
     <div class="main-wrapper">
         <nav class="navbar">
@@ -37,7 +40,6 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <div class="logo">Ho-Telyu<span>.com</span></div>
             </div>
             <div class="nav-right">
-                <a href="customer_support.php">Customer support</a>
                 
                 <?php if ($sudah_login): ?>
                     <span class="user-greeting">Halo, <strong><?= htmlspecialchars($nama_user); ?></strong></span>

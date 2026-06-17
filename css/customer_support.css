@@ -118,12 +118,13 @@ body {
     flex:1;
 }
 
-.hamburger{
-    display:block;
-    font-size:18px;
-    cursor:pointer;
-    color:#4a5568;
+.hamburger {
+    display: block;
+    font-size: 18px;
+    cursor: pointer;
+    color: #4a5568;
     margin-right: 10px;
+    flex-shrink: 0;
 }
 
 .logo_tel-u img{
@@ -283,6 +284,11 @@ body.sidebar-toggled .navbar {
     font-size: 14px; 
 }
 
+@media screen and (max-width: 1200px) {
+    .coupon-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
 @media (max-width: 992px) {
     .sidebar { transform: translateX(-240px); }
@@ -292,5 +298,13 @@ body.sidebar-toggled .navbar {
 }
 
 @media (max-width: 768px) {
+    .container {
+        padding: 80px 15px 40px;
+    }
+
+    .logo { font-size: 18px; }
+    .logo_tel-u img { height: 32px; }
+    .hamburger { font-size: 20px; }
+
     .bottom-section { grid-template-columns: 1fr; }
 }

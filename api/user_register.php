@@ -4,9 +4,9 @@ include '../koneksi.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { exit; }
 
-$nama     = mysqli_real_escape_string($conn, $_POST['nama']);
-$email    = mysqli_real_escape_string($conn, $_POST['email']);
-$telepon  = mysqli_real_escape_string($conn, $_POST['telepon']);
+$nama = mysqli_real_escape_string($conn, $_POST['nama']);
+$email = mysqli_real_escape_string($conn, $_POST['email']);
+$telepon = mysqli_real_escape_string($conn, $_POST['telepon']);
 $password = $_POST['password'];
 
 $cek_email = mysqli_query($conn, "SELECT email FROM pelanggan WHERE email = '$email'");
