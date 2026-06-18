@@ -2,17 +2,28 @@
 
 Nama Kelompok: Ho-TelYu
 
-Sebuah Web Aplikasi yang mempermudah guest hotel untuk melakukan reservasi hotel Tel-U menggunakan Website
-
 Website Aplikasi ini dikhususkan untuk:
 1. Guest
-2. Guest Service Agent
-3. Manajemen Hotel/Admin
+2. Manajemen Hotel/Admin
 
-Fitur Reservasi:
+=== FITUR ===
+Fitur Login:
+1. User
+2. Admin
+
+Fitur User:
 1. Overview Kamar
 2. Chat
-3. Reservasi
+3. Reservasi 
+4. Dashboard fasilitas
+5. Tim Profil
+
+Fitur Admin:
+1. Dashboard Analisa
+2. Edit, Tambah, Hapus Kamar 
+3. History
+4. Data Reservasi untuk konfirmasi
+
 
 ### Susunan Tim
 

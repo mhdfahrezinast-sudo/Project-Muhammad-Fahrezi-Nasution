@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 13, 2026 at 02:14 PM
+-- Generation Time: Jun 17, 2026 at 02:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -59,7 +59,39 @@ CREATE TABLE `detail_reservasi` (
 --
 
 INSERT INTO `detail_reservasi` (`id_detail`, `id_reservasi`, `id_kamar`, `harga_saat_itu`) VALUES
-(5, 5, 1, 350000);
+(5, 5, 1, 350000),
+(6, 6, 4, 550000),
+(7, 7, 1, 350000),
+(8, 8, 2, 350000),
+(9, 9, 1, 350000),
+(10, 10, 1, 350000),
+(11, 11, 1, 350000);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `fasilitas_hotel`
+--
+
+CREATE TABLE `fasilitas_hotel` (
+  `id_fasilitas` int(11) NOT NULL,
+  `nama_fasilitas` varchar(100) NOT NULL,
+  `ikon` varchar(50) NOT NULL,
+  `deskripsi` text NOT NULL,
+  `gambar` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `fasilitas_hotel`
+--
+
+INSERT INTO `fasilitas_hotel` (`id_fasilitas`, `nama_fasilitas`, `ikon`, `deskripsi`, `gambar`) VALUES
+(1, 'Infinity Pool', 'pool', 'Kolam renang tanpa tepi dengan pemandangan lanskap kota yang memukau. Tempat sempurna untuk bersantai.', 'infinity-pool.jpg'),
+(2, 'High-Speed Wi-Fi', 'wifi', 'Tetap terhubung tanpa hambatan. Akses internet nirkabel berkecepatan tinggi tersedia di seluruh area hotel.', 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80'),
+(3, 'Modern Gym', 'fitness_center', 'Pusat kebugaran modern yang buka 24 jam. Dilengkapi dengan peralatan premium terbaru untuk latihan Anda.', 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=80'),
+(4, 'Spa & Massage', 'spa', 'Manjakan diri Anda dengan layanan spa premium kami untuk memulihkan energi setelah seharian beraktivitas.', 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80'),
+(5, 'Restaurant', 'restaurant', 'Nikmati hidangan lokal dan internasional yang disajikan oleh koki berbintang kami.', 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80'),
+(6, 'Meeting Room', 'meeting_room', 'Ruang pertemuan yang nyaman dan dilengkapi fasilitas lengkap untuk kebutuhan bisnis Anda.', 'https://images.unsplash.com/photo-1549109926-58f039549485?auto=format&fit=crop&w=500&q=80');
 
 -- --------------------------------------------------------
 
@@ -85,7 +117,10 @@ INSERT INTO `kamar` (`id_kamar`, `nomor_kamar`, `id_tipe`, `status`, `gambar`) V
 (3, '103', 1, 1, 'single3.jpg'),
 (4, '201', 2, 1, 'double1.jpg'),
 (5, '202', 2, 1, 'double2.jpg'),
-(6, '203', 2, 1, 'double3.jpg');
+(6, '203', 2, 1, 'double3.jpg'),
+(10, '104', 1, 1, 'single4.jpg'),
+(17, '204', 2, 1, '1781575839_download (7).jpg'),
+(18, '105', 1, 1, '1781575864_download (7).jpg');
 
 -- --------------------------------------------------------
 
@@ -106,7 +141,31 @@ CREATE TABLE `pelanggan` (
 --
 
 INSERT INTO `pelanggan` (`id_pelanggan`, `nama`, `email`, `password`, `nomor_telepon`) VALUES
-(1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '$2y$10$JU7qVyPGq4sb59FiOvDOK.Fv3hgmdT0OOlcfWCi5TZYW4HvljHFAS', '085761464600');
+(1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '$2y$10$JU7qVyPGq4sb59FiOvDOK.Fv3hgmdT0OOlcfWCi5TZYW4HvljHFAS', '085761464600'),
+(2, 'Fahrezi', 'rezimuhammad3@gmail.com', '$2y$10$MEQPr4rN13K0ZEt5mz2khOFhS6Dt8StkphQ/Df7dcLjMK2.DdbcXO', '0812418515');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pesan_bantuan`
+--
+
+CREATE TABLE `pesan_bantuan` (
+  `id_pesan` int(11) NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `subjek` varchar(100) NOT NULL,
+  `pesan` text NOT NULL,
+  `tanggal` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `pesan_bantuan`
+--
+
+INSERT INTO `pesan_bantuan` (`id_pesan`, `nama`, `email`, `subjek`, `pesan`, `tanggal`) VALUES
+(1, 'Bianddd', 'rezimuhammad3@gmail.com', 'Pertanyaan Reservasi', 'Tes Tes', '2026-06-15 13:49:24'),
+(2, 'asda', 'asda@m.do', 'Pertanyaan Reservasi', 'adada', '2026-06-16 08:14:13');
 
 -- --------------------------------------------------------
 
@@ -134,7 +193,13 @@ CREATE TABLE `reservasi` (
 --
 
 INSERT INTO `reservasi` (`id_reservasi`, `id_pelanggan`, `nama_tamu`, `email_tamu`, `telepon_tamu`, `tanggal_booking`, `tanggal_check_in`, `tanggal_check_out`, `total_bayar`, `status_pembayaran`, `metode_pembayaran`, `status_reservasi`) VALUES
-(5, 1, 'Bian Dwi Rizky', 'biand13@gmail.com', '0812345678', '2026-06-13 18:58:36', '2026-06-13', '2026-06-14', 350000, 'Lunas', 'Cash', 'Selesai');
+(5, 1, 'Bian Dwi Rizky', 'biand13@gmail.com', '0812345678', '2026-06-13 18:58:36', '2026-06-13', '2026-06-14', 350000, 'Lunas', 'Cash', 'Selesai'),
+(6, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '085761464600', '2026-06-13 21:00:39', '2026-06-13', '2026-06-25', 6600000, 'Lunas', 'Cash', 'Selesai'),
+(7, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '085761464600', '2026-06-15 09:22:41', '2026-06-15', '2026-06-17', 700000, 'Lunas', 'Cash', 'Selesai'),
+(8, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '085761464600', '2026-06-15 13:30:38', '2026-06-16', '2026-06-25', 3150000, 'Lunas', 'Cash', 'Selesai'),
+(9, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '0812345678', '2026-06-16 09:34:19', '2026-06-16', '2026-06-18', 700000, 'Belum Dibayar', 'Cash', 'Batal'),
+(10, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '0812345678', '2026-06-16 09:34:53', '2026-06-16', '2026-06-18', 700000, 'Lunas', 'Cash', 'Selesai'),
+(11, 1, 'Muhammad Fahrezi Nasution', 'mhd.fahrezinast@gmail.com', '085761464600', '2026-06-16 09:47:19', '2026-06-16', '2026-06-18', 700000, 'Lunas', 'Cash', 'Selesai');
 
 -- --------------------------------------------------------
 
@@ -178,6 +243,12 @@ ALTER TABLE `detail_reservasi`
   ADD KEY `id_kamar` (`id_kamar`);
 
 --
+-- Indexes for table `fasilitas_hotel`
+--
+ALTER TABLE `fasilitas_hotel`
+  ADD PRIMARY KEY (`id_fasilitas`);
+
+--
 -- Indexes for table `kamar`
 --
 ALTER TABLE `kamar`
@@ -191,6 +262,12 @@ ALTER TABLE `kamar`
 ALTER TABLE `pelanggan`
   ADD PRIMARY KEY (`id_pelanggan`),
   ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indexes for table `pesan_bantuan`
+--
+ALTER TABLE `pesan_bantuan`
+  ADD PRIMARY KEY (`id_pesan`);
 
 --
 -- Indexes for table `reservasi`
@@ -219,25 +296,37 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `detail_reservasi`
 --
 ALTER TABLE `detail_reservasi`
-  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `fasilitas_hotel`
+--
+ALTER TABLE `fasilitas_hotel`
+  MODIFY `id_fasilitas` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `kamar`
 --
 ALTER TABLE `kamar`
-  MODIFY `id_kamar` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_kamar` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `pelanggan`
 --
 ALTER TABLE `pelanggan`
-  MODIFY `id_pelanggan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_pelanggan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `pesan_bantuan`
+--
+ALTER TABLE `pesan_bantuan`
+  MODIFY `id_pesan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `reservasi`
 --
 ALTER TABLE `reservasi`
-  MODIFY `id_reservasi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_reservasi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `tipe_kamar`
