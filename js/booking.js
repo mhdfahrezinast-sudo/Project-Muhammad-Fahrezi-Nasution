@@ -85,7 +85,7 @@ function prosesBookingAJAX() {
 
             if (respon === "SUKSES") {
                 alert("Pemesanan berhasil! Silakan lakukan pembayaran tunai saat Anda Check-In di hotel.");
-                window.location.href = "homeuser.php"; 
+                window.location.href = "index.php"; 
                 
             } else if (respon === "ERROR_AUTH") {
                 alert("Sesi Anda telah habis. Silakan login kembali.");

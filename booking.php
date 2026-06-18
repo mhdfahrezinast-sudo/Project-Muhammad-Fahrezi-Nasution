@@ -3,7 +3,7 @@ session_start();
 include "koneksi.php";
 
 if (!isset($_GET['id_kamar']) || empty($_GET['id_kamar'])) {
-    echo "<script>alert('Pilih kamar terlebih dahulu!'); window.location.href='Room.php';</script>";
+    echo "<script>alert('Pilih kamar terlebih dahulu!'); window.location.href='room.php';</script>";
     exit;
 }
 
@@ -137,12 +137,12 @@ $kamar = mysqli_fetch_assoc($queryKamar);
                         <button type="button" class="btn btn-primary bg-danger" disabled>Kamar Sedang Penuh</button>
                     <?php endif; ?>
                     
-                    <a href="Room.php" class="btn btn-secondary">Batalkan & Kembali</a>
+                    <a href="room.php" class="btn btn-secondary">Batalkan & Kembali</a>
                 </div>
             </div>
         </aside>
     </main>
 
-    <script src="js/booking.js"></script>
+    <script src="js/booking.js?=2"></script>
 </body>
 </html>
