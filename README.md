@@ -24,6 +24,8 @@ Fitur Admin:
 3. History
 4. Data Reservasi untuk konfirmasi
 
+Email Admin: admin@hotelyu.com
+Password: admin123
 
 ### Susunan Tim
 
