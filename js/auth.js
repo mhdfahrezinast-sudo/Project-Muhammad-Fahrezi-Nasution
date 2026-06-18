@@ -15,7 +15,7 @@ function prosesLoginAJAX() {
             if (respon === "SUKSES_ADMIN") {
                 window.location.href = "dashboard_admin.php"; 
             } else if (respon === "SUKSES_PELANGGAN") {
-                window.location.href = "homeuser.php"; 
+                window.location.href = "index.php"; 
             } else {
                 notif.innerHTML = '<div style="color: #c53030; background: #fff5f5; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; text-align: center; border: 1px solid #feb2b2;">' + respon + '</div>';
                 btnSubmit.disabled = false;

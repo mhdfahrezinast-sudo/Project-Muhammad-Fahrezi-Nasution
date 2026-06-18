@@ -15,14 +15,22 @@ function loadDashboardAdmin() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    
+    loadDashboardAdmin();
     var hamburger = document.querySelector(".hamburger");
-    if (hamburger) {
-        hamburger.addEventListener("click", function() {
+    var sidebar = document.querySelector(".sidebar");
+        
+    if (hamburger && sidebar) {
+        hamburger.addEventListener("click", function(event) {
+            event.stopPropagation();
             document.body.classList.toggle("sidebar-toggled");
         });
+
+        document.addEventListener("click", function(event) {
+            if (document.body.classList.contains("sidebar-toggled")) {
+                if (!sidebar.contains(event.target)) {
+                    document.body.classList.remove("sidebar-toggled");
+                }
+            }
+        });
     }
-
-    loadDashboardAdmin();
-
 });

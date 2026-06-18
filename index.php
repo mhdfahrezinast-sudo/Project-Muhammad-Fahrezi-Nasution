@@ -23,10 +23,9 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
 
     <aside class="sidebar">
         <div class="sidebar-menu">
-            <a href="homeuser.php" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Dashboard</a>
-            <a href="Room.php" class="sidebar-item "><i class="fa-solid fa-bed"></i> Room</a>
+            <a href="index.php" class="sidebar-item active"><i class="fa-solid fa-hotel"></i> Dashboard</a>
+            <a href="room.php" class="sidebar-item "><i class="fa-solid fa-bed"></i> Room</a>
             <a href="contact.php" class="sidebar-item"><i class="fa-solid fa-envelope"></i> Contact</a>
-            
             <a href="customer_support.php" class="sidebar-item"><i class="fa-solid fa-headset"></i> Customer Support</a>
         </div>
     </aside>

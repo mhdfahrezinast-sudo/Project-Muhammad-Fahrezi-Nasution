@@ -1,4 +1,5 @@
 <?php
+session_start();
 include '../koneksi.php';
 
 $id_kamar = mysqli_real_escape_string($conn, $_POST['id_kamar']);

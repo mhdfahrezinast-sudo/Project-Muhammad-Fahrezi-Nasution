@@ -1,8 +1,10 @@
 <?php
 session_start();
 include "koneksi.php";
-
-if (!isset($_SESSION['admin_login'])) { header("Location: login.php"); exit; }
+if (!isset($_SESSION['login_admin']) || $_SESSION['login_admin'] !== true) { 
+    header("Location: login.php"); 
+    exit; 
+}
 $nama_admin = $_SESSION['nama_admin'] ?? "Administrator"; 
 
 $id_kamar = isset($_GET['id']) ? (int)$_GET['id'] : 0;

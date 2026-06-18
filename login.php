@@ -27,6 +27,6 @@
     <p class="signin">Don't have an account? <a href="register.php">Register here</a></p>
   </form>  
 
-  <script src="js/auth.js"></script>
+  <script src="js/auth.js?v=2"></script>
 </body>
 </html>

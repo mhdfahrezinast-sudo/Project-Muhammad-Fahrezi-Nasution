@@ -294,6 +294,9 @@ body.sidebar-toggled .navbar {
     .sidebar { transform: translateX(-240px); }
     .main-wrapper { margin-left: 0; }
     .navbar { left: 0; }
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }   
     body.sidebar-toggled .sidebar { transform: translateX(0); }
 }
 
@@ -305,6 +308,8 @@ body.sidebar-toggled .navbar {
     .logo { font-size: 18px; }
     .logo_tel-u img { height: 32px; }
     .hamburger { font-size: 20px; }
-
     .bottom-section { grid-template-columns: 1fr; }
+    .room-container {
+        grid-template-columns: 1fr;
+    }
 }

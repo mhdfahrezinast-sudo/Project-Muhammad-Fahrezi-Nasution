@@ -15,18 +15,26 @@ function loadHistoryAdmin() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    
-    // Logika Toggle Sidebar
-    var hamburger = document.querySelector(".hamburger");
-    if (hamburger) {
-        hamburger.addEventListener("click", function() {
-            document.body.classList.toggle("sidebar-toggled");
-        });
-    }
-
-    // Muat Tabel
     var tbody = document.getElementById("data-history");
     if (tbody) {
         loadHistoryAdmin();
+    }
+    
+    var hamburger = document.querySelector(".hamburger");
+    var sidebar = document.querySelector(".sidebar");
+    
+    if (hamburger && sidebar) {
+        hamburger.addEventListener("click", function(event) {
+            event.stopPropagation();
+            document.body.classList.toggle("sidebar-toggled");
+        });
+
+        document.addEventListener("click", function(event) {
+            if (document.body.classList.contains("sidebar-toggled")) {
+                if (!sidebar.contains(event.target)) {
+                    document.body.classList.remove("sidebar-toggled");
+                }
+            }
+        });
     }
 });

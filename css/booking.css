@@ -284,8 +284,32 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(177, 17, 22, 0.1);
 }
 
-@media (max-width: 900px) {
-    .booking-container { grid-template-columns: 1fr; }
-    .summary-card { position: static; order: -1; }
-    .form-row { grid-template-columns: 1fr; }
+@media screen and (max-width: 1200px) {
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar { transform: translateX(-240px); }
+    .main-wrapper { margin-left: 0; }
+    .navbar { left: 0; }
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }   
+    body.sidebar-toggled .sidebar { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 80px 15px 40px;
+    }
+
+    .logo { font-size: 18px; }
+    .logo_tel-u img { height: 32px; }
+    .hamburger { font-size: 20px; }
+    .bottom-section { grid-template-columns: 1fr; }
+    .room-container {
+        grid-template-columns: 1fr;
+    }
 }

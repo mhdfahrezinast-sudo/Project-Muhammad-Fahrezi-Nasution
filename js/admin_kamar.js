@@ -94,32 +94,26 @@ function hapusKamar(id_kamar) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    loadKamarAdmin();
-});
-
-
-document.addEventListener("DOMContentLoaded", function () {
-    
-    var hamburger = document.querySelector(".hamburger");
-    var sidebar = document.querySelector(".sidebar");
-
-    if (hamburger && sidebar) {
-        hamburger.addEventListener("click", function() {
-            sidebar.classList.toggle("active");
-        });
-    }
-
     var tbody = document.getElementById("data-kamar");
     if (tbody) {
         loadKamarAdmin();
     }
     
-     // 1. Logika Toggle Sidebar (Hamburger Menu)
     var hamburger = document.querySelector(".hamburger");
-    if (hamburger) {
-        hamburger.addEventListener("click", function() {
+    var sidebar = document.querySelector(".sidebar");
+    
+    if (hamburger && sidebar) {
+        hamburger.addEventListener("click", function(event) {
+            event.stopPropagation();
             document.body.classList.toggle("sidebar-toggled");
         });
-    }
 
+        document.addEventListener("click", function(event) {
+            if (document.body.classList.contains("sidebar-toggled")) {
+                if (!sidebar.contains(event.target)) {
+                    document.body.classList.remove("sidebar-toggled");
+                }
+            }
+        });
+    }
 });
