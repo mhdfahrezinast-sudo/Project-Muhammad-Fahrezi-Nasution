@@ -68,6 +68,6 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
         </main>
     </div>
 
-    <script src="js/app.js?v=2"></script>
+    <script src="js/app.js?v=99"></script>
 </body>
 </html>
