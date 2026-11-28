@@ -13,6 +13,19 @@ body {
     align-items: center;
 }
 
+#notifRegister {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#notifRegister p {
+    margin: 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff0f0;
+}
+
+
 .form {
     width: 100%;
     max-width: 400px;
@@ -23,6 +36,10 @@ body {
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+.form > .helper-text:first-of-type {
+    margin-top: 0;
 }
 
 .title {
@@ -130,6 +147,16 @@ body {
 
 .submit:hover {
     background: rgb(50, 80, 180);
+}
+
+.helper-text {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin: 2px 0 6px 5px;
+    line-height: 1.4;
+    margin-bottom: -5px;
+
 }
 
 @keyframes pulse {

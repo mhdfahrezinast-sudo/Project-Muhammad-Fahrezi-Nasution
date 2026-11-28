@@ -99,6 +99,44 @@ header {
     gap: 1rem;
 }
 
+/* VALIDASI INPUT BOOKING */
+#bookingForm input.input-error {
+    border: 1.5px solid #dc3545 !important;
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.12) !important;
+    outline: none !important;
+}
+
+#bookingForm .error-text {
+    display: block;
+    color: #dc3545 !important;
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+#bookingForm .error-text:empty {
+    display: none;
+}
+
+
+/* Validasi input booking */
+.error-text {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.input-error {
+    border: 1px solid #dc3545 !important;
+}
+
+.error-text:empty {
+    display: none;
+}
+
+
 label {
     display: block;
     font-weight: 600;
